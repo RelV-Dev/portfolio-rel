@@ -16,7 +16,7 @@
       <button type="button" id="openGuestbookModalBtn" class="button small primary"><?= icon('pen') ?> <?= e(t('Tulis pesan')) ?></button>
     </div>
   </div>
-  <div class="guestbook-window"><div class="guestbook-grid" id="guestbookGrid"></div></div>
+  <div class="guestbook-window" tabindex="0" role="region" aria-label="<?= e(t('Buku tamu')) ?>"><div class="guestbook-grid" id="guestbookGrid"></div></div>
   <div class="empty" id="guestbookEmpty" hidden></div>
 </section>
 <?php if (in_array('guestbook', $hide, true)) echo '</div>'; ?>

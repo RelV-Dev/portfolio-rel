@@ -6,6 +6,7 @@ if ($path !== '/' && str_ends_with($path, '/') && match_route(rtrim($path, '/'))
     header('Location: ' . rtrim($path, '/'), true, 308);
     exit;
 }
+header('X-Content-Type-Options: nosniff'); header('X-Frame-Options: SAMEORIGIN'); header('Referrer-Policy: strict-origin-when-cross-origin');
 $route = match_route($path);
 if ($path === '/dashboard' || $path === '/dashboard.html') {
     if ($path !== '/dashboard') { header('Location: /dashboard', true, 308); exit; }
