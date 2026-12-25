@@ -69,6 +69,22 @@
   viewer.addEventListener('click', closeViewer);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeViewer(); });
 
+  // Share dialog. Phones can hand the picture straight to Instagram; other browsers save it.
+  const share = $('shareDialog');
+  if (share) {
+    const picture = share.querySelector('img'), send = share.querySelector('[data-way=picture]'), status = share.querySelector('.share-status'); let file = null;
+    const load = async () => {
+      picture.src = share.dataset.picture; if (file || !navigator.canShare) return;
+      try { const ready = new File([await (await fetch(share.dataset.picture)).blob()], share.dataset.file, { type: 'image/jpeg' }); if (navigator.canShare({ files: [ready] })) { file = ready; send.hidden = false; } } catch { /* Saving the picture still works. */ }
+    };
+    document.addEventListener('click', event => { if (event.target.closest('[data-share]')) { status.textContent = ''; share.showModal(); load(); } });
+    share.addEventListener('click', event => { if (event.target === share || event.target.closest('[data-close]')) share.close(); });
+    send.addEventListener('click', () => navigator.share({ files: [file] }).catch(() => {}));
+    share.querySelector('[data-way=copy]').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(share.dataset.url); status.textContent = t('Tautan tersalin.'); } catch { status.textContent = t('Tautan tidak bisa disalin. Salin dari kolom alamat.'); }
+    });
+  }
+
   if (!$('gallery')) return; // The rest belongs to the homepage.
 
   // Archive filter and pages

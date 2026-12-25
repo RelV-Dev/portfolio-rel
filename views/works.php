@@ -1,5 +1,5 @@
 <?php
-$page = ['class' => 'works-page', 'path' => ['id' => url('works', '', 'id'), 'en' => url('works', '', 'en')],
+$page = ['class' => 'works-page', 'card' => 'works', 'path' => ['id' => url('works', '', 'id'), 'en' => url('works', '', 'en')],
     'title' => t('Semua karya') . ' | Farel Putra Firmansyah',
     'description' => t('Karya Farel Putra Firmansyah: energi surya, aplikasi web, 3D interaktif, jaringan, animasi, dan desain. Lengkap dengan masalah, proses, dan peran.')];
 $items = [];

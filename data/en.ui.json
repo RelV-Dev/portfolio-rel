@@ -154,5 +154,7 @@
   "Hujan": "Rain",
   "Berkabut": "Fog",
   "Berawan": "Cloudy",
-  "Cerah": "Clear"
+  "Cerah": "Clear",
+  "Tautan tersalin.": "Link copied.",
+  "Tautan tidak bisa disalin. Salin dari kolom alamat.": "The link couldn't be copied. Copy it from the address bar."
 }

@@ -1,7 +1,7 @@
 <?php
 $cv = data_file('cv'); $site = data_file('site'); $photo = image_info($site['photo'] ?? null); $achievements = data_file('achievements'); $bySlug = array_column($projects, null, 'slug'); $cases = data_file('cases');
 $file = 'files/cv-farel-putra-firmansyah' . (lang() === 'en' ? '-en' : '') . '.pdf';
-$page = ['class' => 'summary-page', 'path' => ['id' => url('summary', '', 'id'), 'en' => url('summary', '', 'en')], 'type' => 'profile',
+$page = ['class' => 'summary-page', 'path' => ['id' => url('summary', '', 'id'), 'en' => url('summary', '', 'en')], 'type' => 'profile', 'card' => 'summary',
     'title' => t('Ringkasan untuk juri dan perekrut') . ' | Farel Putra Firmansyah',
     'description' => t('Farel Putra Firmansyah dalam satu halaman: prestasi dengan bukti, tiga karya terbaik, pengalaman memimpin, keahlian, dan CV yang bisa diunduh.')];
 $page['graph'] = [person_node(), ['@type' => 'ProfilePage', 'url' => SITE . url('summary'), 'name' => $page['title'], 'inLanguage' => lang(), 'mainEntity' => ['@id' => SITE . '/#person']],
@@ -17,6 +17,7 @@ view('partials/open', compact('page'));
       <a class="button primary" href="<?= e(public_url($cv['cv_' . lang()] ?? '') ?: asset($file)) ?>" download><?= icon('download') ?> <?= e(t('Unduh CV (PDF)')) ?></a>
       <a class="button" href="mailto:<?= e($site['email']) ?>"><?= icon('mail') ?> <?= e($site['email']) ?></a>
       <a class="button" href="<?= e($site['linkedin']) ?>" target="_blank" rel="noopener noreferrer"><?= icon('linkedin') ?> LinkedIn</a>
+      <button type="button" class="button" data-share><?= icon('share') ?> <?= e(t('Bagikan')) ?></button>
     </div>
   </div>
   <div class="brief-photo" data-loop><span class="rays" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span><?php if ($photo): ?><img src="<?= e($photo['src']) ?>" width="<?= $photo['w'] ?>" height="<?= $photo['h'] ?>" alt="Farel Putra Firmansyah" fetchpriority="high"><?php else: ?><img src="<?= asset('img/farel-480.webp') ?>" srcset="<?= asset('img/farel-480.webp') ?> 480w, <?= asset('img/farel-894.webp') ?> 894w" sizes="(max-width: 860px) 60vw, 380px" width="480" height="553" alt="<?= e(t('Farel Putra Firmansyah mengenakan jaket hitam, kemeja putih, dan dasi')) ?>" fetchpriority="high"><?php endif; ?></div>

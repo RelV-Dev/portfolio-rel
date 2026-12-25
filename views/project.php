@@ -3,11 +3,9 @@ require_once __DIR__ . '/../lib/demos.php';
 $path = ['id' => url('works', $p['slug'], 'id'), 'en' => url('works', $p['slug'], 'en')];
 $lede = ($case['lede'] ?? '') ?: $p['summary'];
 $status = ($p['status'] ?? '') ?: ($case['status'] ?? '');
-$page = ['scripts' => $p['slug'] === 'seps' ? ['stage', 'seps-3d'] : (isset(DEMOS[$p['slug']]) ? ['demos'] : []), 'class' => 'case-page theme-' . $p['theme'], 'path' => $path, 'type' => 'article',
-    'title' => $p['title'] . ', ' . $p['kind'] . ' | Farel Putra Firmansyah', 'description' => trim($p['title'] . ': ' . $lede . (mb_strlen($p['title'] . $lede . $p['summary']) < 170 && $lede !== $p['summary'] ? ' ' . $p['summary'] : '')),
+$page = ['scripts' => $p['slug'] === 'seps' ? ['stage', 'seps-3d'] : (isset(DEMOS[$p['slug']]) ? ['demos'] : []), 'class' => 'case-page theme-' . $p['theme'], 'path' => $path, 'type' => 'article', 'card' => $p['slug'],
+    'title' => page_title($p['title'] . ', ' . $p['kind']), 'description' => trim($p['title'] . ': ' . $lede . (mb_strlen($p['title'] . $lede . $p['summary']) < 170 && $lede !== $p['summary'] ? ' ' . $p['summary'] : '')),
     'graph' => [person_node(), project_node($p), breadcrumb_node([[t('Beranda'), url('home')], [t('Karya'), url('works')], [$p['title'], $path[lang()]]])]];
-$share = 'img/og-' . $p['slug'] . (lang() === 'en' ? '-en' : '') . '.jpg';
-if (is_file(__DIR__ . '/../assets/' . $share)) $page['image'] = asset($share);
 $page['image_alt'] = $p['title'] . '. ' . $lede;
 $isFeatured = !empty($p['featured']);
 // Small photos would blur at full width, so they stand beside the title instead.
@@ -30,7 +28,7 @@ view('partials/open', compact('page'));
         <div><dt><?= icon('sun') ?> <?= e(t('Tahun')) ?></dt><dd><?= e($p['year']) ?></dd></div>
         <?php if ($status): ?><div><dt><?= icon('activity') ?> <?= e(t('Status')) ?></dt><dd><?= e($status) ?></dd></div><?php endif; ?>
       </dl>
-      <?php if ($p['links']): ?><div class="actions"><?php foreach ($p['links'] as $l): ?><a class="button solid" href="<?= e(public_url($l['url'])) ?>" target="_blank" rel="noopener noreferrer"><?= e($l['label']) ?> <?= icon('arrow') ?></a><?php endforeach; ?></div><?php endif; ?>
+      <div class="actions"><?php foreach ($p['links'] ?: [] as $l): ?><a class="button solid" href="<?= e(public_url($l['url'])) ?>" target="_blank" rel="noopener noreferrer"><?= e($l['label']) ?> <?= icon('arrow') ?></a><?php endforeach; ?><button type="button" class="button" data-share><?= icon('share') ?> <?= e(t('Bagikan')) ?></button></div>
     </div>
     <div class="case-image" data-work="<?= e($p['slug']) ?>"><?php view('partials/work-image', ['p' => $p, 'sizes' => '(max-width: 1240px) 92vw, 1100px', 'attributes' => 'fetchpriority="high" decoding="async"']); ?></div>
     <button type="button" id="motionToggle" class="motion-toggle" aria-pressed="false" aria-label="<?= e(t('Jeda animasi halaman')) ?>" title="<?= e(t('Jeda animasi')) ?>"><?= icon('pause') ?></button>

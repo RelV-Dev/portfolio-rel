@@ -111,6 +111,7 @@ PHP does not automatically load `.env` files; export variables or set them in ho
 - `python tests/pages_test.py` checks every address in both languages; set `PHP_BIN` to
   also test the SEPS receiver. `node tests/features.cjs` covers the sky, live data,
   guiding assistant, page transitions, and layout widths. `node tests/demos.cjs` covers
+  guiding assistant, page transitions, and layout widths. `node tests/share.cjs
   SEPS in 3D, the project demos, the journey map, the weather, and the opening; name one
   or more parts to run only those, for example `node tests/demos.cjs map weather`.
 - `php -l api/index.php`, `php -l api/chat.php`, `php -l api/guestbook.php`
@@ -237,5 +238,5 @@ dragging pauses automatic orbit until Orbit/reset is selected again.
   15 minutes, so visitors' addresses are not sent there. Data is CC BY 4.0; keep the credit
   in the footer. The outline of Java comes from Natural Earth (public domain).
 - After changing a project's title, summary, or picture, redraw its share image:
-  `node scripts/build-og.cjs http://127.0.0.1:8765` (same setup as `build-cv.cjs`).
+  `node scripts/build-cards.cjs http://127.0.0.1:8765` (same setup as `build-cv.cjs`).
 - The opening plays once per browser. Clear `opened` from local storage to see it again.

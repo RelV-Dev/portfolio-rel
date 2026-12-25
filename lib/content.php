@@ -7,7 +7,7 @@
 require_once __DIR__ . '/../config.php';
 const DOCUMENTS = ['projects', 'achievements', 'journey', 'skills', 'cv', 'site'];
 /** Keys whose value is the same in every language. */
-const PLAIN_KEYS = ['slug', 'icon', 'image', 'theme', 'url', 'stack', 'tools', 'proof', 'email', 'whatsapp', 'github', 'instagram', 'linkedin', 'target', 'city', 'hex', 'key', 'photo', 'cv_id', 'cv_en', 'src', 'small', 'hide'];
+const PLAIN_KEYS = ['slug', 'icon', 'image', 'theme', 'url', 'stack', 'tools', 'proof', 'email', 'whatsapp', 'github', 'instagram', 'linkedin', 'target', 'city', 'hex', 'key', 'photo', 'cv_id', 'cv_en', 'src', 'small', 'hide', 'google_verification'];
 /** Places the journey map can show: x, y, then where the name goes. */
 const MAP_CITIES = ['Pati' => [357, 202, 0, -16, 'middle'], 'Surabaya' => [642, 289, 16, 5, 'start'], 'Yogyakarta' => [245, 378, 0, 28, 'middle'], 'Malang' => [620, 403, 0, 26, 'middle'],
     'Semarang' => [254, 239, 0, -16, 'middle'], 'Kudus' => [324, 210, -14, 5, 'end'], 'Solo' => [320, 340, 0, 26, 'middle'], 'Madiun' => [437, 350, 0, 26, 'middle'], 'Kediri' => [520, 382, 0, 26, 'middle'], 'Jember' => [800, 441, 0, 26, 'middle']];

@@ -38,6 +38,13 @@
       }
     },
     {
+      "src": "/favicon.ico",
+      "dest": "/favicon.ico",
+      "headers": {
+        "Cache-Control": "public, max-age=86400"
+      }
+    },
+    {
       "src": "/github-scene.js",
       "dest": "/github-scene.js"
     },

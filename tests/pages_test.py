@@ -14,7 +14,11 @@ slugs = [p['slug'] for p in json.load(open('data/projects.json', encoding='utf-8
 pairs = [('/', '/en'), ('/karya', '/en/work'), ('/ringkasan', '/en/summary')] + [(f'/karya/{s}', f'/en/work/{s}') for s in slugs]
 pages = [(p, lang, pair) for pair in pairs for p, lang in zip(pair, ('id', 'en'))]
 full = lambda p: SITE + p
-titles, assets = {}, set()
+titles, assets, cards = {}, set(), []
+def jpeg_size(file):
+    data = open(file, 'rb').read(); at = 2
+    while data[at + 1] not in (0xC0, 0xC2): at += 2 + int.from_bytes(data[at + 2:at + 4], 'big')
+    return int.from_bytes(data[at + 7:at + 9], 'big'), int.from_bytes(data[at + 5:at + 7], 'big')
 def check(item):
     path, lang, (idp, enp) = item
     status, headers, html = get(path)
@@ -27,6 +31,11 @@ def check(item):
     title = re.search(r'<title>(.*?)</title>', html)[1]; description = re.search(r'<meta name="description" content="([^"]+)"', html)[1]
     assert title not in titles, (path, 'title repeats', titles.get(title)); titles[title] = path
     assert 50 <= len(description) <= 220, (path, len(description))
+    # Share cards: a small enough 1200 x 630 JPEG for links, and a 1080 x 1920 one for Instagram, in the page's language.
+    card = re.search(r'<meta property="og:image" content="([^"]+)"', html)[1]; story = re.search(r'data-picture="([^"]+)"', html)[1]
+    for address, size in ((card[len(SITE):], (1200, 630)), (story, (1080, 1920))):
+        file = '.' + address.split('?')[0]; assert jpeg_size(file) == size and os.path.getsize(file) < 300_000, (path, file); assert ('-en.jpg' in file) == (lang == 'en'), (path, file)
+    cards.append(card); assert len(title) <= 72, (path, len(title))
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S): assert json.loads(block)['@context'] == 'https://schema.org'
     assert all('alt=' in tag for tag in re.findall(r'<img[^>]*>', html)), path
     assert 'noindex' not in html and not re.search(r'(Warning|Notice|Fatal error|Deprecated)</b>:', html), path
@@ -35,7 +44,8 @@ def check(item):
     assets.update(u.split()[0].split('?')[0] for s in re.findall(r'srcset="([^"]+)"', html) for u in s.split(','))
     return {l.split('#')[0] for l in re.findall(r'href="(/[^"/][^"]*|/)"', html) if not l.startswith('/assets')}
 with ThreadPoolExecutor(4) as pool:
-    links = set().union(*pool.map(check, pages))
+    links = set().union(*pool.map(check, pages)) - {'/favicon.ico'}
+    assert len(set(cards)) == len(pages), 'Every page has its own share card'
     known = {p for p, *_ in pages} | {'/cv', '/en/cv'}
     assert links <= known, ('unknown internal links', links - known)
     for a in assets: assert os.path.isfile('.' + a), ('missing file', a)

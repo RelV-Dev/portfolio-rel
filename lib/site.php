@@ -45,15 +45,27 @@ function match_route(string $path): ?array {
     return null;
 }
 function sitemap(): string {
-    $pages = [['home', ''], ['works', ''], ['summary', '']];
-    foreach (data_file('projects') as $project) $pages[] = ['works', $project['slug']];
-    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
-    foreach ($pages as [$page, $detail]) foreach (['id', 'en'] as $lang) {
+    $pages = [['home', '', person_node()['image']], ['works', '', null], ['summary', '', null]];
+    foreach (data_file('projects') as $project) $pages[] = ['works', $project['slug'], ($image = image_info($project['image'] ?? null)) ? absolute_url($image['src']) : null];
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
+    foreach ($pages as [$page, $detail, $picture]) foreach (['id', 'en'] as $lang) {
         $xml .= '  <url><loc>' . SITE . url($page, $detail, $lang) . '</loc>';
         foreach (['id', 'en'] as $other) $xml .= '<xhtml:link rel="alternate" hreflang="' . $other . '" href="' . SITE . url($page, $detail, $other) . '"/>';
+        $xml .= '<xhtml:link rel="alternate" hreflang="x-default" href="' . SITE . url($page, $detail, 'id') . '"/>';
+        if ($picture) $xml .= '<image:image><image:loc>' . e($picture) . '</image:loc></image:image>';
         $xml .= "</url>\n";
     }
     return $xml . '</urlset>' . "\n";
+}
+/** Share card of a page: 'og' is shown with a link, 'story' is the tall one for Instagram. New projects use the general card. */
+function share_card(string $shape, array $page): string {
+    $suffix = (lang() === 'en' ? '-en' : '') . '.jpg'; $file = "img/$shape-" . ($page['card'] ?? 'home') . $suffix;
+    return asset(is_file(__DIR__ . '/../assets/' . $file) ? $file : "img/$shape-home$suffix");
+}
+/** Search results cut titles at about 65 characters, so long ones end with the short name. */
+function page_title(string $title): string {
+    $full = $title . ' | Farel Putra Firmansyah';
+    return mb_strlen($full) > 65 ? $title . ' | RelV' : $full;
 }
 /** Full address for a path of this site; uploads already have one. */
 function absolute_url(string $address): string { return str_starts_with($address, '/') ? SITE . strtok($address, '?') : $address; }
@@ -62,7 +74,10 @@ function json_ld(array $graph): string {
     return json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE);
 }
 function person_node(): array {
-    return ['@type' => 'Person', '@id' => SITE . '/#person', 'name' => 'Farel Putra Firmansyah', 'alternateName' => 'RelV', 'url' => SITE . '/', 'image' => SITE . '/assets/img/og.jpg',
+    $site = data_file('site'); $cv = data_file('cv');
+    return ['@type' => 'Person', '@id' => SITE . '/#person', 'name' => 'Farel Putra Firmansyah', 'alternateName' => 'RelV', 'url' => SITE . '/', 'image' => absolute_url((image_info($site['photo'] ?? null) ?? ['src' => '/assets/img/farel-894.webp'])['src']),
+        'jobTitle' => $cv['headline'], 'description' => $site['description'], 'email' => 'mailto:' . $site['email'],
+        'knowsAbout' => array_values(array_unique(array_column(data_file('projects'), 'kind'))),
         'affiliation' => ['@type' => 'CollegeOrUniversity', 'name' => 'Universitas Airlangga'], 'alumniOf' => ['@type' => 'HighSchool', 'name' => 'SMA Negeri 3 Pati'],
         'sameAs' => array_values(array_filter(array_map(fn($name) => public_url(data_file('site')[$name] ?? ''), ['github', 'instagram', 'linkedin']))),
         'award' => array_map(fn($a) => $a['result'] . ' ' . $a['title'] . ' (' . $a['year'] . ')', data_file('achievements'))];

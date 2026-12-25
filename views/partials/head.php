@@ -1,7 +1,8 @@
 <?php
-/** Expects $page: title, description, path (language => address), graph, and optionally image, image_alt, home. */
+/** Expects $page: title, description, path (language => address), graph, and optionally card (name of its share cards), image_alt, home. */
 $home = !empty($page['home']);
-$image = SITE . ($page['image'] ?? '/assets/img/og.jpg');
+$image = SITE . share_card('og', $page);
+$verification = $home ? preg_replace('/[^A-Za-z0-9_-]/', '', (string)(data_file('site')['google_verification'] ?? '')) : '';
 $here = SITE . $page['path'][lang()];
 ?>
 <meta charset="UTF-8">
@@ -15,19 +16,25 @@ $here = SITE . $page['path'][lang()];
 <link rel="alternate" hreflang="id" href="<?= SITE . $page['path']['id'] ?>">
 <link rel="alternate" hreflang="en" href="<?= SITE . $page['path']['en'] ?>">
 <link rel="alternate" hreflang="x-default" href="<?= SITE . $page['path']['id'] ?>">
+<?php if ($verification): ?><meta name="google-site-verification" content="<?= e($verification) ?>">
+<?php endif; ?>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="<?= asset('img/favicon.svg') ?>" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="<?= asset('img/apple-touch-icon.png') ?>">
 <meta property="og:locale" content="<?= lang() === 'en' ? 'en_US' : 'id_ID' ?>">
+<meta property="og:locale:alternate" content="<?= lang() === 'en' ? 'id_ID' : 'en_US' ?>">
 <meta property="og:site_name" content="RelV, Farel Putra Firmansyah">
 <meta property="og:type" content="<?= $page['type'] ?? 'website' ?>">
 <meta property="og:url" content="<?= $here ?>">
 <meta property="og:title" content="<?= e($page['title']) ?>">
 <meta property="og:description" content="<?= e($page['description']) ?>">
 <meta property="og:image" content="<?= $image ?>">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="<?= e($page['image_alt'] ?? t('Farel Putra Firmansyah di depan lingkaran emas dengan latar maroon')) ?>">
+<meta property="og:image:alt" content="<?= e($page['image_alt'] ?? t('Farel Putra Firmansyah di depan matahari emas dengan latar maroon')) ?>">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="<?= e($page['image_alt'] ?? t('Farel Putra Firmansyah di depan matahari emas dengan latar maroon')) ?>">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= asset('css/site.css') ?>">

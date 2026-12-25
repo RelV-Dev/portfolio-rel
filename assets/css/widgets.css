@@ -149,3 +149,14 @@
   #gh-listen { grid-column: 1 / -1; }
   .gh-timeline { grid-column: 1 / -1; grid-row: 3; }
 }
+
+/* Share dialog */
+.share { width: min(720px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: clamp(20px, 4vw, 36px); border: 0; border-radius: 10px; background: var(--surface); color: var(--cream); overflow-y: auto; overscroll-behavior: contain; }
+.share[open] { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: clamp(20px, 4vw, 36px); align-items: center; animation: rise .4s var(--ease) both; }
+.share::backdrop { background: #0b0907d9; }
+.share-picture { width: 100%; height: auto; border-radius: 14px; background: var(--surface-2); }
+.share-ways { display: grid; gap: 10px; } .share-ways h2 { margin-right: 48px; font-size: clamp(1.6rem, 4vw, 2.3rem); } .share-ways p { color: var(--muted); } .share-ways > p:first-of-type { margin-bottom: 8px; }
+.share-ways .button { justify-content: flex-start; width: 100%; } .share-ways [hidden] { display: none; } .share-status { min-height: 1.5em; }
+.footer-links button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; } .footer-links button:hover { color: var(--gold); }
+@media (max-width: 560px) { .share[open] { grid-template-columns: minmax(0, 1fr); } .share-picture { width: 132px; } }
+@media (prefers-reduced-motion: reduce) { .share[open] { animation: none; } }
