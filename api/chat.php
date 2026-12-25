@@ -22,10 +22,14 @@ $payload = ['model'  => getenv('APINEX_MODEL') ?: 'gpt-6.1-sol', 'temperature' =
         ['role' => 'user', 'content' => json_encode(['previous_question'=>$previousQuestion,'previous_source_ids'=>$context,'current_question'=>trim($message)], JSON_UNESCAPED_UNICODE)]
     ]];
 $ch = curl_init('https://api.apinex.bond/v1/chat/completions');
-curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 25,
+curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 15,
     CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $key, 'Content-Type: application/json'], CURLOPT_POSTFIELDS => json_encode($payload)]);
 $result = curl_exec($ch); $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-if ($result === false || $status < 200 || $status >= 300) respond(502, ['error' => 'Assistant sedang tidak tersedia. Silakan coba lagi nanti.']);
+if ($result === false || $status < 200 || $status >= 300) {
+    // The model is away: answer from the same sources by matching words, and leave a trace for the owner.
+    error_log('APInex unavailable: HTTP ' . $status . ' ' . curl_error($ch));
+    respond(200, portfolio_answer(['source_ids' => portfolio_match($message, $sources, $context)], $sources) + ['provider_verified' => false, 'provider_status' => $status]);
+}
 $result = json_decode($result, true);
 $content = $result['choices'][0]['message']['content'] ?? '';
 $selection = is_string($content) ? json_decode($content, true) : null;

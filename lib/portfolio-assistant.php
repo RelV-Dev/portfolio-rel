@@ -44,6 +44,38 @@ function portfolio_sources(): array {
     return $sources;
 }
 
+/** Finds passages by their words, for when the language model can't be reached. Returns at most three source IDs. */
+function portfolio_match(string $question, array $sources, array $previous = []): array {
+    $words = fn(string $text) => array_values(array_unique(preg_split('/[^\p{L}\p{N}]+/u', str_replace([':', '-'], '', mb_strtolower($text)), -1, PREG_SPLIT_NO_EMPTY)));
+    $asked = $words($question); if (!$asked) return [];
+    $starting = fn(string $prefix, int $most = 3) => array_slice(array_values(array_filter(array_keys($sources), fn($id) => str_starts_with((string)$id, $prefix))), 0, $most);
+    // A project named in the question wins.
+    $plain = ' ' . implode(' ', $asked) . ' '; $named = [];
+    foreach ($sources as $id => $source) {
+        if (!str_starts_with((string)$id, 'project_')) continue;
+        $title = $words($source['title']); $slug = explode('-', substr($id, 8));
+        if ($title && (!array_diff($title, $asked) || !array_diff($slug, $asked) || str_contains($plain, ' ' . implode('', $title) . ' '))) $named[] = $id;
+    }
+    if ($named) return array_slice($named, 0, 3);
+    if ($previous && array_intersect($asked, ['itu', 'ini', 'tersebut', 'it', 'that', 'this'])) return array_slice(array_values(array_filter($previous, fn($id) => isset($sources[$id]))), 0, 3);
+    $topics = ['cv' => ['cv', 'resume', 'unduh', 'download'], 'contact' => ['kontak', 'hubungi', 'menghubungi', 'email', 'whatsapp', 'wa', 'nomor', 'telepon', 'phone', 'instagram', 'linkedin', 'github', 'contact', 'reach', 'hire'],
+        'award' => ['prestasi', 'juara', 'lomba', 'penghargaan', 'mawapres', 'menang', 'award', 'awards', 'achievement', 'achievements', 'won', 'prize'],
+        'skills' => ['keahlian', 'skill', 'skills', 'kemampuan', 'tools', 'teknologi', 'technology', 'technologies', 'bahasa'], 'journey_' => ['pendidikan', 'kuliah', 'sekolah', 'kampus', 'jurusan', 'organisasi', 'pengalaman', 'education', 'study', 'studies', 'school', 'university', 'experience'],
+        'project_' => ['karya', 'proyek', 'project', 'projects', 'portofolio', 'portfolio', 'work'], 'profile' => ['siapa', 'profil', 'farel', 'relv', 'who', 'about', 'tentang']];
+    // Then the most telling words: rare in the sources, longer than a few letters.
+    $common = array_merge(array_merge(...array_values($topics)), ['yang', 'dengan', 'untuk', 'dari', 'pada', 'adalah', 'bagaimana', 'berapa', 'kapan', 'dimana', 'apakah', 'what', 'which', 'when', 'where', 'does', 'have', 'with', 'from', 'about', 'pernah', 'punya', 'saja', 'mana', 'apa', 'siapa', 'bisa', 'pakai', 'memakai', 'buat', 'membuat', 'dibuat', 'ada', 'dia', 'kamu', 'halo', 'hai', 'hello', 'tolong', 'dong', 'can', 'the', 'and', 'his', 'use', 'made', 'how']);
+    $score = [];
+    foreach (array_diff($asked, $common) as $word) {
+        if (mb_strlen($word) < 3 || is_numeric($word)) continue;
+        $found = array_filter($sources, fn($source, $id) => !str_starts_with((string)$id, 'contact') && in_array($word, $words($source['text']), true), ARRAY_FILTER_USE_BOTH);
+        foreach ($found as $id => $_) $score[$id] = ($score[$id] ?? 0) + 1 / count($found);
+    }
+    arsort($score); $best = $score ? max($score) : 0;
+    if ($best >= .2) return array_slice(array_keys(array_filter($score, fn($value) => $value >= $best * .6)), 0, 3);
+    foreach ($topics as $prefix => $terms) if (array_intersect($asked, $terms)) return $starting($prefix);
+    return [];
+}
+
 function portfolio_answer(array $selection, array $sources): array {
     $ids = $selection['source_ids'] ?? [];
     if (!is_array($ids) || count($ids) > 3) $ids = [];

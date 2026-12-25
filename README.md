@@ -110,8 +110,8 @@ PHP does not automatically load `.env` files; export variables or set them in ho
 - `php tests/translations.php` lists every text without English.
 - `python tests/pages_test.py` checks every address in both languages; set `PHP_BIN` to
   also test the SEPS receiver. `node tests/features.cjs` covers the sky, live data,
-  guiding assistant, page transitions, and layout widths. `node tests/demos.cjs` covers
-  guiding assistant, page transitions, and layout widths. `node tests/share.cjs
+  guiding assistant, page transitions, and layout widths. `node tests/share.cjs` covers
+  the share dialog. `node tests/demos.cjs` covers
   SEPS in 3D, the project demos, the journey map, the weather, and the opening; name one
   or more parts to run only those, for example `node tests/demos.cjs map weather`.
 - `php -l api/index.php`, `php -l api/chat.php`, `php -l api/guestbook.php`

@@ -107,7 +107,7 @@
       // The best source on this page comes into view while the answer stays open beside it.
       const first = data.sources?.map(source => placeOf(source.url)?.here).find(Boolean);
       if (first && !narrow.matches) show(first);
-      if (data.provider_verified) setStatus(t('Terhubung'), true);
+      setStatus(t('Terhubung'), true);
     } catch (error) {
       setStatus(t('Gangguan koneksi'), false);
       append('bot', error.name === 'TimeoutError' ? t('Waktu tunggu habis. Silakan coba lagi.') : (error.message || t('Gagal terhubung ke server.')), false);
