@@ -1,41 +1,31 @@
 {
   "unair": {
+    "icon": "campus",
     "title": "Universitas Airlangga",
-    "year": "2026 - Present",
-    "icon": "<i class=\"fas fa-university\"></i>",
+    "year": "2026 - Sekarang",
     "achievements": [
-      "Terpilih sebagai Google Student Ambassador — mewakili Google di Universitas Airlangga dan menggerakkan mahasiswa/siswa terhadap teknologi, program, dan inisiatif Google (Okt 2026 - Sekarang)."
+      "Juara 1 Mahasiswa Berprestasi (Mawapres) FST 2026, kategori Angkatan 2026.",
+      "Terpilih sebagai Google Student Ambassador untuk mengenalkan teknologi, program, dan inisiatif Google kepada mahasiswa Universitas Airlangga (Oktober 2026 - sekarang).",
+      "Lulus seleksi Gemini Academy Master Trainer 2026."
     ],
-    "certs": [
-      {
-        "url": "",
-        "title": "Google Student Ambassador"
-      }
+    "certs": [],
+    "summary": "Mahasiswa S1 Sistem Informasi, Google Student Ambassador, dan Juara 1 Mahasiswa Berprestasi FST Angkatan 2026.",
+    "orgs": [
+      "Ketua Angkatan (Komting) S1 Sistem Informasi 2026."
     ]
   },
-  "smp": {
-    "title": "SMP Negeri 4 Pati",
-    "year": "2019 - 2022",
-    "icon": "<i class=\"fas fa-microchip\"></i>",
-    "achievements": [
-      "Mulai mendalami dasar logika pemrograman secara otodidak.",
-      "Mengikuti olimpiade komputer tingkat kabupaten/provinsi.",
-      "Aktif dalam klub TIK sekolah dan membantu layouting majalah dinding digital."
-    ],
-    "certs": []
-  },
   "sma": {
+    "icon": "school",
     "title": "SMA Negeri 3 Pati",
-    "year": "2023 - Present",
-    "icon": "<i class=\"fas fa-graduation-cap\"></i>",
+    "year": "2023 - 2026",
     "achievements": [
       "Juara 1 Lomba Karya Tulis Ilmiah (KTI) Tingkat Nasional IEEE Competition 2025 Universitas Brawijaya.",
       "Juara 1 Desain Poster Digital FLS3N Tingkat Kabupaten Pati 2025 yang diselenggarakan oleh Puspresnas.",
       "Juara 2 IoT & Networking Competition Tingkat Nasional 2025 yang diselenggarakan oleh Politeknik Elektronika Negeri Surabaya (PENS).",
       "Juara 3 Lomba Karya Tulis Ilmiah (KTI) UAD Fair 2025 tingkat DIY-Jawa Tengah bidang Fisika Terapan dan Rekayasa yang diselenggarakan oleh Universitas Ahmad Dahlan (UAD).",
-      "Juara Harapan 2 Karya Tulis Ilmiah Kreativitas dan Inovasi Masyarakat (KRENOVA) Tingkat Kabupaten Pati bidang Rekayasa Energi Manufaktur yang diselenggarakan oleh Bappeda.",
+      "Juara Harapan 2 Karya Tulis Ilmiah Kreativitas dan Inovasi Masyarakat (KRENOVA) 2026 Tingkat Kabupaten Pati bidang Rekayasa Energi Manufaktur yang diselenggarakan oleh Bappeda.",
       "Finalis KRENOVA Tingkat Provinsi Jawa Tengah mewakili Kabupaten Pati yang diselenggarakan oleh Brida Provinsi Jawa Tengah.",
-      "Gold Medal Indonesian Advance Science Competition (IASC) bidang Informatika yang diselenggarakan oleh Fosnas."
+      "Juara 2 IT Data Analytics TechnoFair 8.0 Tahun 2025."
     ],
     "orgs": [
       "Ketua SMAGA English Association (SEA) Periode 2024/2025.",
@@ -53,7 +43,7 @@
       },
       {
         "url": "https://res.cloudinary.com/dvpq5fsef/image/upload/v1780841893/tasbvk8xwlygb71niqsz.webp",
-        "title": "Juara 2 Nasional TechnoFair App Dev"
+        "title": "Juara 2 IT Data Analytics TechnoFair 8.0"
       },
       {
         "url": "https://res.cloudinary.com/dvpq5fsef/image/upload/v1780841891/b0gjexr0kwsjdvopbyfg.webp",
@@ -63,6 +53,19 @@
         "url": "https://res.cloudinary.com/dvpq5fsef/image/upload/v1780841894/e0wjlmiyh2lrhkzwrup5.webp",
         "title": "Juara 3 KTI UAD DIY-Jateng"
       }
-    ]
+    ],
+    "summary": "Memimpin SEA dan KIR, mengoordinasi tim IT OSIS, dan mulai meneliti energi surya yang menjadi SEPS."
+  },
+  "smp": {
+    "icon": "book-open",
+    "title": "SMP Negeri 4 Pati",
+    "year": "2019 - 2022",
+    "achievements": [
+      "Mulai mendalami dasar logika pemrograman secara otodidak.",
+      "Mengikuti olimpiade komputer tingkat kabupaten/provinsi.",
+      "Aktif dalam klub TIK sekolah dan membantu layouting majalah dinding digital."
+    ],
+    "certs": [],
+    "summary": "Mulai mendalami komputer dan dasar logika pemrograman."
   }
 }

@@ -1,0 +1,123 @@
+{
+  "title": "Farel Putra Firmansyah (RelV) | Portofolio Developer & Desainer",
+  "description": "Portofolio Farel Putra Firmansyah, mahasiswa Sistem Informasi Universitas Airlangga dan Google Student Ambassador. Lihat proyek web, IoT, 3D, dan desain visual.",
+  "intro": "Saya Farel, mahasiswa Sistem Informasi Universitas Airlangga. Saya membangun aplikasi web, perangkat IoT bertenaga surya, dan karya visual untuk masalah yang ada di sekitar saya.",
+  "photo": null,
+  "orbit": [
+    {
+      "icon": "zap",
+      "label": "Energi surya",
+      "target": "seps"
+    },
+    {
+      "icon": "globe",
+      "label": "Aplikasi web",
+      "target": "mybtika"
+    },
+    {
+      "icon": "cpu",
+      "label": "Keahlian",
+      "target": "skills"
+    },
+    {
+      "icon": "cube",
+      "label": "3D interaktif",
+      "target": "the-road-to-airlangga"
+    },
+    {
+      "icon": "palette",
+      "label": "Desain visual",
+      "target": "design-system-btika"
+    },
+    {
+      "icon": "clapperboard",
+      "label": "Video",
+      "target": "film-genre"
+    }
+  ],
+  "ribbon": [
+    {
+      "icon": "globe",
+      "label": "Aplikasi web"
+    },
+    {
+      "icon": "cpu",
+      "label": "Perangkat IoT"
+    },
+    {
+      "icon": "sun",
+      "label": "Energi surya"
+    },
+    {
+      "icon": "cube",
+      "label": "3D interaktif"
+    },
+    {
+      "icon": "palette",
+      "label": "Desain visual"
+    },
+    {
+      "icon": "film",
+      "label": "Video & animasi"
+    }
+  ],
+  "featured_text": "Dari panel surya lipat sampai sistem informasi asrama, lengkap dengan peran saya di setiap proyek.",
+  "achievements_text": "Empat di antaranya diraih bersama tim lewat riset SEPS.",
+  "archive_text": "Dokumentasi karya, penghargaan, dan pelatihan yang pernah saya ikuti.",
+  "journey_text": "Dari Pati ke Surabaya, lewat kota-kota yang lombanya mengubah arah saya.",
+  "skills_text": "Alat yang biasa saya pakai untuk membuat karya.",
+  "stops": [
+    {
+      "icon": "school",
+      "city": "Pati",
+      "when": "",
+      "title": "Mulai dari Pati",
+      "text": "Belajar logika pemrograman sendiri sejak SMP. Di SMA Negeri 3 Pati, saya mulai meneliti energi surya yang kemudian menjadi SEPS."
+    },
+    {
+      "icon": "medal",
+      "city": "Yogyakarta",
+      "when": "Juni 2025",
+      "title": "Juara 3 karya tulis ilmiah",
+      "text": "UAD Fair 2025, tingkat DIY dan Jawa Tengah."
+    },
+    {
+      "icon": "cpu",
+      "city": "Surabaya",
+      "when": "September 2025",
+      "title": "Juara 2 IoT dan jaringan",
+      "text": "Kompetisi nasional Politeknik Elektronika Negeri Surabaya."
+    },
+    {
+      "icon": "trophy",
+      "city": "Malang",
+      "when": "2025",
+      "title": "Juara 1 karya tulis ilmiah",
+      "text": "Kompetisi nasional IEEE di Universitas Brawijaya."
+    },
+    {
+      "icon": "award",
+      "city": "Pati",
+      "when": "2026",
+      "title": "Juara Harapan 2 Krenova",
+      "text": "Rekayasa energi tingkat kabupaten, lalu menjadi finalis Provinsi Jawa Tengah."
+    },
+    {
+      "icon": "campus",
+      "city": "Surabaya",
+      "when": "2026",
+      "title": "Universitas Airlangga",
+      "text": "Kuliah Sistem Informasi, menjadi Google Student Ambassador, dan meraih Juara 1 Mawapres FST Angkatan 2026."
+    }
+  ],
+  "contact_title": "Punya ide yang ingin diwujudkan?",
+  "contact_text": "Ceritakan proyek, kolaborasi, atau pertanyaanmu. Saya membalas lewat email dan WhatsApp.",
+  "email": "contact@relv.biz.id",
+  "whatsapp": "6285712225507",
+  "whatsapp_text": "Halo, saya mendapatkan kontak Anda melalui website portofolio.\n\nSaya tertarik untuk berdiskusi mengenai kebutuhan yang saya miliki. Apakah saat ini Anda tersedia untuk konsultasi?\n\nTerima kasih.",
+  "github": "https://github.com/RelV-Dev",
+  "instagram": "https://www.instagram.com/zx_frl",
+  "linkedin": "https://www.linkedin.com/in/farelputrafirmansyah",
+  "place": "Pati dan Surabaya, Indonesia",
+  "hide": []
+}

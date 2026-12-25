@@ -1,0 +1,854 @@
+{
+  "seps": {
+    "lede": "Pengisi daya surya lipat yang tahu berapa energi yang dipanen, berapa yang tersisa, dan kapan harus berhenti demi keselamatan.",
+    "problem": [
+      "Pengisi daya surya portabel yang dijual umumnya pasif. Alatnya tidak mengukur energi yang masuk, menebak sisa baterai hanya dari tegangan, dan tidak bisa dipantau saat ada yang tidak beres.",
+      "Padahal alat seperti ini paling dibutuhkan ketika listrik padam atau jauh dari jaringan. Di saat itu, angka baterai yang salah sama buruknya dengan tidak punya daya."
+    ],
+    "process": [
+      {
+        "when": "Juni 2025",
+        "title": "Kantong energi pertama",
+        "text": "Gagasannya bermula dari kantong energi portabel yang kami bawa ke UAD Fair. Pulang dengan Juara 3 dan daftar panjang hal yang perlu diperbaiki."
+      },
+      {
+        "when": "September 2025",
+        "title": "Alatnya mulai bisa bicara",
+        "text": "ESP32 dan sensor membuat suhu, tegangan, dan arus terbaca. Versi ini meraih Juara 2 IoT nasional di IONIC, PENS."
+      },
+      {
+        "when": "2025",
+        "title": "Dari alat menjadi riset",
+        "text": "Data dikirim ke dashboard web dan ditulis sebagai karya ilmiah, lalu meraih Juara 1 nasional di IEEE Competition, Universitas Brawijaya."
+      },
+      {
+        "when": "April 2026",
+        "title": "Prototipe keempat",
+        "text": "Kami membawanya ke Krenova Pati dan meraih Harapan II. Dari evaluasi versi inilah kelemahan terbesar terlihat jelas: cara alat mengukur."
+      }
+    ],
+    "how": {
+      "intro": "Energi mengalir dari panel ke baterai, dan setiap langkahnya diukur sebelum dikirim ke dashboard.",
+      "flow": [
+        {
+          "icon": "sun",
+          "title": "Panel lipat",
+          "text": "Menangkap cahaya dan bisa digantung di mana saja."
+        },
+        {
+          "icon": "activity",
+          "title": "Sensor",
+          "text": "Membaca arus, tegangan, dan suhu sel."
+        },
+        {
+          "icon": "cpu",
+          "title": "ESP32",
+          "text": "Menghitung sisa baterai dan mengatur layar serta suara."
+        },
+        {
+          "icon": "database",
+          "title": "Cloud",
+          "text": "Menerima dan menyimpan data setiap 10 detik."
+        },
+        {
+          "icon": "chart",
+          "title": "Dashboard",
+          "text": "Menampilkan kondisi alat di ponsel dan laptop."
+        }
+      ]
+    },
+    "role": [
+      "Memimpin tim riset sejak gagasan pertama",
+      "Merakit perangkat dan menulis firmware ESP32",
+      "Membangun dashboard web dan penyimpanan datanya",
+      "Menulis karya ilmiahnya bersama tim"
+    ],
+    "results": [
+      {
+        "value": "4",
+        "label": "iterasi prototipe"
+      },
+      {
+        "value": "4",
+        "label": "penghargaan karya ilmiah dan inovasi"
+      },
+      {
+        "value": "10 detik",
+        "label": "jarak antar pengiriman data"
+      }
+    ],
+    "lesson": "Evaluasi prototipe keempat menunjukkan bahwa taksiran baterai kami belum bisa dipercaya saat ponsel sedang mengisi. Karena itu SEPS 2.0 yang sedang saya kembangkan memulai dari instrumentasi: ukur dengan benar dulu, baru minta AI memberi saran.",
+    "gallery": [
+      {
+        "image": "seps-tas",
+        "alt": "Panel surya lipat SEPS digantung di dahan pohon",
+        "caption": "Bentuk lipatnya bisa digantung di pohon, tas, atau tenda."
+      },
+      {
+        "image": "seps-rakit",
+        "alt": "Dua tangan menyambung kabel modul SEPS di samping multimeter",
+        "caption": "Merakit dan mengukur setiap sambungan."
+      },
+      {
+        "image": "seps-firmware",
+        "alt": "Modul SEPS menyala di depan laptop yang menampilkan data serial",
+        "caption": "Menguji firmware sambil membaca data dari alat."
+      }
+    ]
+  },
+  "the-road-to-airlangga": {
+    "lede": "Tujuh menit di panggung, 28 adegan 3D, dan satu file yang tetap jalan walau internetnya mati.",
+    "problem": [
+      "Untuk talent show Duta FST, saya ingin menceritakan perjalanan dari Pati ke Universitas Airlangga. Slide biasa terasa terlalu datar untuk cerita tentang rumah, hujan, dan ruang kelas.",
+      "Panggung juga punya aturannya sendiri: laptop bisa melambat, internet bisa hilang, dan saya hanya memegang satu clicker."
+    ],
+    "process": [
+      {
+        "when": "17 Desember, pagi",
+        "title": "Cerita dulu, kode belakangan",
+        "text": "Naskah dibagi menjadi langkah-langkah. Setiap langkah punya tempat, benda, dan satu kalimat yang perlu diingat."
+      },
+      {
+        "when": "17 Desember, pagi",
+        "title": "Prototipe kotak",
+        "text": "Semua adegan dibuat dari kotak polos agar alur, kamera, dan clicker bisa dicoba dari awal sampai akhir."
+      },
+      {
+        "when": "17 Desember, siang",
+        "title": "Memberi nyawa",
+        "text": "Kotak diganti rumah, pepohonan, galeri, dan kampus. Musik, hujan, dan gema ruangan menyusul."
+      },
+      {
+        "when": "17 Desember, malam",
+        "title": "Memburu yang patah",
+        "text": "Benda melayang, layar berkedip, dan gerakan tersendat dicari satu per satu, lalu diukur ulang setelah diperbaiki."
+      },
+      {
+        "when": "19 Desember 2026",
+        "title": "Tampil",
+        "text": "Dibawakan langsung di panggung talent show Duta FST Universitas Airlangga."
+      }
+    ],
+    "how": {
+      "intro": "Satu tombol memindahkan penonton dari kamar di Pati sampai ke gerbang kampus.",
+      "flow": [
+        {
+          "icon": "pen",
+          "title": "Naskah",
+          "text": "28 langkah tersimpan sebagai data, terpisah dari kode."
+        },
+        {
+          "icon": "cube",
+          "title": "Blender",
+          "text": "Menyiapkan model dan gedung kampus."
+        },
+        {
+          "icon": "layers",
+          "title": "React Three Fiber",
+          "text": "Menyusun lima tempat dan hanya menggambar satu dalam satu waktu."
+        },
+        {
+          "icon": "music",
+          "title": "Suara",
+          "text": "Musik dan suasana berubah mengikuti bab cerita."
+        },
+        {
+          "icon": "monitor",
+          "title": "Satu file",
+          "text": "Dibuka langsung di browser tanpa internet."
+        }
+      ]
+    },
+    "role": [
+      "Menulis cerita dan naskah panggungnya",
+      "Merancang adegan, kamera, dan pencahayaan",
+      "Mengembangkan aplikasi 3D dan suaranya",
+      "Membawakannya langsung di depan penonton"
+    ],
+    "results": [
+      {
+        "value": "28",
+        "label": "adegan dalam satu cerita"
+      },
+      {
+        "value": "8 detik",
+        "label": "waktu siap tampil, dari sekitar 40 detik"
+      },
+      {
+        "value": "0,3 detik",
+        "label": "jeda terburuk setelah semua adegan siap, dari 1,4 sampai 4,7 detik"
+      }
+    ],
+    "lesson": "Cerita yang bagus kalah oleh layar yang tersendat. Menggambar satu tempat dalam satu waktu mengajari saya bahwa kelancaran juga bagian dari desain.",
+    "gallery": [
+      {
+        "image": "road-rumah",
+        "alt": "Rumah beratap merah di tepi jalan pada pagi hari",
+        "caption": "Bab pertama: rumah sederhana di Pati."
+      },
+      {
+        "image": "road-hologram",
+        "alt": "Ponsel di atas meja memancarkan hologram data SEPS",
+        "caption": "Ponsel menjadi benang merah dari awal sampai akhir."
+      },
+      {
+        "image": "road-kampus",
+        "alt": "Plaza dan gedung rektorat Universitas Airlangga di tepi danau",
+        "caption": "Kampus C dibangun ulang dari foto referensi."
+      },
+      {
+        "image": "road-sakura",
+        "alt": "Jalan kampus dengan deretan pohon berbunga merah muda",
+        "caption": "Semester pertama di Universitas Airlangga."
+      }
+    ],
+    "credit": "Model dan tekstur dari Poly Haven (CC0). Musik oleh Kevin MacLeod (CC BY 4.0)."
+  },
+  "mybtika": {
+    "lede": "Satu tempat untuk mengurus asrama: siapa yang mendaftar, siapa yang piket, dan ke mana uangnya pergi.",
+    "problem": [
+      "Urusan Asrama BTIKA tersebar di formulir, spreadsheet, dan lembar kertas. Pengurus menyalin data yang sama berkali-kali, sedangkan penghuni sulit tahu apa yang perlu mereka lakukan hari ini.",
+      "Sebagian besar penghuni membukanya dari ponsel, jadi solusinya harus terasa ringan di layar kecil."
+    ],
+    "process": [
+      {
+        "when": "Mulai",
+        "title": "Mendengarkan urusan nyata",
+        "text": "Setiap fitur berangkat dari aturan asrama yang sudah berjalan, mulai dari jadwal piket sampai iuran bulanan."
+      },
+      {
+        "when": "Lalu",
+        "title": "Menggambar pintunya",
+        "text": "Bentuk gapura asrama menjadi bahasa visual: kuning, biru, dan merah yang dikenali penghuni."
+      },
+      {
+        "when": "Kemudian",
+        "title": "Membangun per bagian",
+        "text": "Pendaftaran, penghuni, piket, kamar, keuangan, surat, dan kegiatan dikerjakan dan diuji satu per satu."
+      },
+      {
+        "when": "Sekarang",
+        "title": "Lengkap dalam versi demo",
+        "text": "Alur utamanya sudah berjalan dengan data contoh. Berikutnya adalah pemasangan dan uji coba bersama pengurus."
+      }
+    ],
+    "how": {
+      "intro": "Setiap orang melihat halaman yang sesuai dengan perannya.",
+      "flow": [
+        {
+          "icon": "user",
+          "title": "Pendaftar",
+          "text": "Mengisi biodata, mengunggah berkas, dan memantau hasil."
+        },
+        {
+          "icon": "search-check",
+          "title": "Panitia",
+          "text": "Memeriksa berkas dan mengatur wawancara."
+        },
+        {
+          "icon": "campus",
+          "title": "Penghuni",
+          "text": "Melihat piket, tagihan, dan kegiatan."
+        },
+        {
+          "icon": "chart",
+          "title": "Pengurus",
+          "text": "Mengelola kamar, kas, dan laporan."
+        }
+      ]
+    },
+    "role": [
+      "Menyusun kebutuhan bersama aturan asrama",
+      "Merancang tampilan untuk ponsel dan laptop",
+      "Membangun aplikasi, basis data, dan hak akses tiap peran",
+      "Menguji alur dengan data contoh"
+    ],
+    "results": [
+      {
+        "value": "6",
+        "label": "tingkat peran, dari pendaftar sampai admin"
+      },
+      {
+        "value": "1 foto",
+        "label": "cukup untuk membaca lembar piket kertas, lalu dicek pengurus"
+      },
+      {
+        "value": "2 langkah",
+        "label": "masuk untuk pengurus inti, agar data penghuni terjaga"
+      }
+    ],
+    "lesson": "Sistem ini membantu pengurus memutuskan, bukan menggantikan mereka. Karena itu hasil baca otomatis selalu menunggu persetujuan manusia.",
+    "galleryNote": "Semua nama dan angka di tangkapan layar ini adalah data contoh.",
+    "gallery": [
+      {
+        "image": "mybtika-piket",
+        "alt": "Kalender piket sebulan dengan pembagian kamar mandi",
+        "caption": "Jadwal piket sebulan, dibagi otomatis lalu bisa diatur ulang."
+      },
+      {
+        "image": "mybtika-kas",
+        "alt": "Halaman kas asrama dengan saldo dan catatan bulanan",
+        "caption": "Kas asrama terbuka untuk semua penghuni."
+      },
+      {
+        "image": "mybtika-rekap",
+        "alt": "Tabel rekap nilai piket setiap penghuni",
+        "caption": "Rekap piket sebulan tanpa menghitung manual."
+      }
+    ]
+  },
+  "resnaps": {
+    "lede": "Absensi acara dengan QR yang terus berganti, supaya yang tercatat hadir memang hadir.",
+    "problem": [
+      "QR yang ditempel di pintu mudah difoto dan dikirim ke teman yang belum datang. Panitia RE:SNAPS butuh absensi yang tetap cepat, tetapi tidak bisa diwakilkan lewat foto.",
+      "Peserta juga membawa pulang hak lain: makan dan photobooth. Setiap voucher hanya boleh dipakai satu kali."
+    ],
+    "process": [
+      {
+        "when": "Versi 1",
+        "title": "Satu QR tetap",
+        "text": "Mudah dibuat dan mudah dipindai, tetapi juga mudah disebarkan."
+      },
+      {
+        "when": "Versi 2",
+        "title": "QR yang berganti",
+        "text": "Kode diperbarui sekitar setiap 30 detik. Satu pemindaian membuka satu sesi yang hanya bisa dipakai sekali."
+      },
+      {
+        "when": "Uji beban",
+        "title": "Dua puluh sekaligus",
+        "text": "Dua puluh pengiriman untuk satu nama dijalankan bersamaan. Hanya satu yang tercatat, sesuai harapan."
+      },
+      {
+        "when": "Oktober 2026",
+        "title": "Hari acara",
+        "text": "Disesuaikan selama gladi bersih, lalu dipakai pada rangkaian acara."
+      }
+    ],
+    "how": {
+      "intro": "Dari layar panitia sampai voucher di ponsel peserta.",
+      "flow": [
+        {
+          "icon": "monitor",
+          "title": "Layar QR",
+          "text": "Menampilkan kode baru sekitar setiap 30 detik."
+        },
+        {
+          "icon": "search-check",
+          "title": "Pilih nama",
+          "text": "Peserta mencari namanya dari daftar, bukan mengetik bebas."
+        },
+        {
+          "icon": "award",
+          "title": "Voucher",
+          "text": "Makan dan photobooth dalam satu kartu sekali pakai."
+        },
+        {
+          "icon": "activity",
+          "title": "Dashboard",
+          "text": "Panitia melihat kehadiran berjalan secara langsung."
+        }
+      ]
+    },
+    "role": [
+      "Merancang alur absensi dan voucher",
+      "Mengembangkan aplikasi peserta, layar QR, dan dashboard",
+      "Menulis pengujian untuk kondisi berebut",
+      "Menyesuaikan sistem bersama panitia"
+    ],
+    "results": [
+      {
+        "value": "30 detik",
+        "label": "umur satu kode QR"
+      },
+      {
+        "value": "1 dari 20",
+        "label": "pengiriman bersamaan yang tercatat, sesuai rancangan"
+      },
+      {
+        "value": "30",
+        "label": "pengujian otomatis untuk aturan intinya"
+      }
+    ],
+    "lesson": "Di pintu masuk, orang tidak akan menunggu. Kalau sambungan langsung terputus, dashboard tetap menyegarkan datanya sendiri dan panitia bisa membetulkan catatan secara manual.",
+    "gallery": []
+  },
+  "ujiinaja": {
+    "lede": "Unggah data, temukan uji yang cocok, lalu pahami hasilnya dalam bahasa yang bisa dibaca manusia.",
+    "problem": [
+      "Banyak mahasiswa tingkat akhir punya data, tetapi bingung harus memakai uji statistik yang mana. Setelah hasilnya keluar, tabel angkanya masih harus diterjemahkan ke dalam pembahasan.",
+      "UjiinAja menyatukan langkah-langkah itu di browser, tanpa memasang program statistik."
+    ],
+    "process": [],
+    "how": {
+      "intro": "Satu alur dari berkas mentah sampai pembahasan.",
+      "flow": [
+        {
+          "icon": "doc",
+          "title": "Unggah",
+          "text": "Membaca berkas Excel atau CSV beserta jenis datanya."
+        },
+        {
+          "icon": "health",
+          "title": "Periksa",
+          "text": "Menandai data kosong, pencilan, dan sebaran yang tidak normal."
+        },
+        {
+          "icon": "search-check",
+          "title": "Pilih uji",
+          "text": "Menyarankan uji sesuai jenis variabel."
+        },
+        {
+          "icon": "chart",
+          "title": "Baca hasil",
+          "text": "Menjelaskan hasil dalam bahasa Indonesia."
+        },
+        {
+          "icon": "download",
+          "title": "Simpan",
+          "text": "Mengekspor tabel dan grafik ke DOCX atau PDF."
+        }
+      ]
+    },
+    "role": [
+      "Mendirikan dan menentukan arah produk",
+      "Merancang alur analisis untuk pengguna awam",
+      "Mengembangkan dan merilis platformnya"
+    ],
+    "results": [
+      {
+        "value": "38+",
+        "label": "uji statistik yang tersedia"
+      },
+      {
+        "value": "6",
+        "label": "rumpun ilmu yang didukung"
+      }
+    ],
+    "lesson": "Fitur terpentingnya bukan jumlah uji, melainkan pertanyaan pertama yang mudah dijawab: datamu berupa kelompok atau angka?",
+    "gallery": []
+  },
+  "monitor-wifi-btika": {
+    "status": "Dipakai untuk memantau jaringan",
+    "lede": "Dashboard yang memperlihatkan lantai mana yang jaringannya bermasalah, sebelum penghuni ramai mengeluh.",
+    "problem": [
+      "WiFi asrama kadang lancar, kadang hilang, dan tidak ada yang tahu pasti penyebabnya. Sebagai penanggung jawab WiFi, saya butuh bukti, bukan tebakan."
+    ],
+    "process": [
+      {
+        "when": "Desember 2026",
+        "title": "Audit jaringan",
+        "text": "Log router menunjukkan penguat sinyal pribadi memantulkan data kembali ke jaringan, sehingga perangkat lain ditolak."
+      },
+      {
+        "when": "Setelahnya",
+        "title": "Memantau terus-menerus",
+        "text": "Dashboard mengambil keadaan router dan titik akses, lalu menyimpannya agar gangguan berikutnya punya jejak."
+      }
+    ],
+    "how": {
+      "intro": "Data berjalan dari gedung ke layar tanpa menampilkan identitas penghuni.",
+      "flow": [
+        {
+          "icon": "wifi",
+          "title": "Titik akses",
+          "text": "16 titik di lima lantai."
+        },
+        {
+          "icon": "cpu",
+          "title": "Router",
+          "text": "Mencatat sambungan dan gangguan."
+        },
+        {
+          "icon": "activity",
+          "title": "Pengirim",
+          "text": "Melaporkan keadaan setiap 30 detik."
+        },
+        {
+          "icon": "chart",
+          "title": "Dashboard",
+          "text": "Menandai lantai yang perlu diperiksa."
+        }
+      ]
+    },
+    "role": [
+      "Menelusuri penyebab gangguan",
+      "Mengembangkan pengirim data dan dashboard",
+      "Menyusun laporan untuk pengelola"
+    ],
+    "results": [
+      {
+        "value": "16",
+        "label": "titik akses terpantau"
+      },
+      {
+        "value": "30 detik",
+        "label": "jarak antar pembaruan"
+      },
+      {
+        "value": "30 hari",
+        "label": "riwayat yang disimpan"
+      }
+    ],
+    "lesson": "Dari riwayat itu terlihat satu jalur lantai yang turun kecepatannya karena masalah fisik. Mengubah pengaturan WiFi tidak akan pernah menyelesaikannya."
+  },
+  "rujukcepat": {
+    "status": "Prototipe dengan data tiruan",
+    "lede": "Prototipe yang mengurutkan antrean puskesmas berdasarkan kegawatan, bukan siapa yang datang lebih dulu.",
+    "problem": [
+      "Pasien gawat bisa menunggu di belakang pasien kontrol rutin. Ketika perlu dirujuk, petugas masih menghubungi rumah sakit satu per satu."
+    ],
+    "process": [],
+    "how": {
+      "intro": "Komputer memberi saran, perawat yang memutuskan.",
+      "flow": [
+        {
+          "icon": "user",
+          "title": "Keluhan",
+          "text": "Diisi pasien atau dibantu petugas loket."
+        },
+        {
+          "icon": "chart",
+          "title": "Skor",
+          "text": "Setiap gejala punya bobot yang bisa dilihat."
+        },
+        {
+          "icon": "health",
+          "title": "Validasi",
+          "text": "Perawat memeriksa tanda vital dan menyetujui kategori."
+        },
+        {
+          "icon": "campus",
+          "title": "Rujukan",
+          "text": "Permintaan dikirim ke beberapa rumah sakit sekaligus."
+        }
+      ]
+    },
+    "role": [
+      "Dikerjakan berdua untuk proyek akhir Pengantar Sistem Informasi",
+      "Menyusun alur layanan dan prototipe yang bisa dicoba"
+    ],
+    "results": [
+      {
+        "value": "0-100",
+        "label": "skor kegawatan dengan tiga kategori warna"
+      },
+      {
+        "value": "3",
+        "label": "sudut pandang: pasien, petugas, dan rumah sakit"
+      }
+    ],
+    "lesson": "Saran otomatis di bidang kesehatan harus bisa dijelaskan. Karena itu setiap skor memperlihatkan asal angkanya, dan semua tindakan tercatat.",
+    "galleryNote": "Seluruh nama dan data pasien adalah data tiruan.",
+    "gallery": [
+      {
+        "image": "rujukcepat-dasbor",
+        "alt": "Dasbor perawat berisi antrean pasien dan rincian skor",
+        "caption": "Perawat melihat alasan di balik setiap skor."
+      },
+      {
+        "image": "rujukcepat-loket",
+        "alt": "Formulir gejala untuk petugas loket",
+        "caption": "Loket membantu pasien yang tidak membawa ponsel."
+      },
+      {
+        "image": "rujukcepat-tiket",
+        "alt": "Tiket antrean pasien di ponsel",
+        "caption": "Tiket di ponsel pasien, lengkap dengan perkiraan waktu tunggu."
+      }
+    ]
+  },
+  "blockchain-anggaran": {
+    "status": "Prototipe",
+    "lede": "Prototipe yang membuat setiap pencairan anggaran meninggalkan jejak yang tidak bisa dihapus diam-diam.",
+    "problem": [
+      "Catatan anggaran biasa bisa diubah oleh siapa pun yang memegang aksesnya. Pertanyaan proyek ini: bagaimana kalau perubahan harus disetujui beberapa pihak dan selalu terlihat?"
+    ],
+    "process": [],
+    "how": {
+      "intro": "Tidak ada satu pihak yang bisa menulis sendirian.",
+      "flow": [
+        {
+          "icon": "doc",
+          "title": "Pengajuan",
+          "text": "Pencairan dicatat sebagai transaksi."
+        },
+        {
+          "icon": "search-check",
+          "title": "Aturan",
+          "text": "Diperiksa terhadap 14 aturan anggaran."
+        },
+        {
+          "icon": "blocks",
+          "title": "Tiga validator",
+          "text": "Blok sah setelah disetujui mayoritas."
+        },
+        {
+          "icon": "database",
+          "title": "Buku besar",
+          "text": "Data hanya bisa ditambah, tidak ditimpa."
+        }
+      ]
+    },
+    "role": [
+      "Karya tim"
+    ],
+    "results": [
+      {
+        "value": "3",
+        "label": "validator di jaringan awal"
+      },
+      {
+        "value": "14",
+        "label": "aturan pemeriksaan"
+      },
+      {
+        "value": "17",
+        "label": "skenario uji dari awal sampai akhir"
+      }
+    ]
+  },
+  "design-system-btika": {
+    "status": "Dipakai untuk konten asrama",
+    "lede": "122 referensi dipelajari untuk menemukan aturan, bukan untuk ditiru.",
+    "problem": [
+      "Konten media asrama dibuat banyak orang, jadi warna, huruf, dan susunannya mudah berubah dari satu unggahan ke unggahan berikutnya."
+    ],
+    "process": [
+      {
+        "when": "Langkah 1",
+        "title": "Memilah",
+        "text": "Referensi layout diambil strukturnya. Referensi desain diambil gayanya."
+      },
+      {
+        "when": "Langkah 2",
+        "title": "Mengukur",
+        "text": "Warna, jarak, dan ukuran huruf dicatat sebagai proporsi agar bisa dipakai di kanvas apa pun."
+      },
+      {
+        "when": "Langkah 3",
+        "title": "Mencoba",
+        "text": "Aturannya diuji pada karusel nyata. Dua versi awal ditolak karena terlihat generik, lalu diperbaiki sampai disetujui."
+      }
+    ],
+    "swatches": [
+      {
+        "hex": "#102F76",
+        "name": "Navy"
+      },
+      {
+        "hex": "#050403",
+        "name": "Hitam"
+      },
+      {
+        "hex": "#EBDEC2",
+        "name": "Krem"
+      },
+      {
+        "hex": "#FFDE59",
+        "name": "Kuning"
+      },
+      {
+        "hex": "#FFBAB2",
+        "name": "Peach"
+      },
+      {
+        "hex": "#F1F26A",
+        "name": "Lime"
+      }
+    ],
+    "role": [
+      "Menganalisis referensi dan menulis aturannya",
+      "Menyusun token warna, tipografi, dan layout",
+      "Menerapkannya pada karusel di Figma"
+    ],
+    "results": [
+      {
+        "value": "122",
+        "label": "referensi yang dipelajari"
+      },
+      {
+        "value": "13",
+        "label": "keluarga layout"
+      }
+    ],
+    "lesson": "Aturan yang baik memisahkan apa yang harus konsisten dari apa yang boleh berubah."
+  },
+  "lilin-jelantah": {
+    "status": "Tayang di YouTube",
+    "lede": "Pelajaran kimia tentang minyak bekas, diceritakan seperti gim piksel.",
+    "problem": [
+      "Laporan praktikum jarang ditonton ulang. Untuk mini project Kimia Dasar, kelompok kami ingin proses membuat lilin dari minyak jelantah terasa seperti petualangan."
+    ],
+    "process": [],
+    "how": {
+      "intro": "Seluruh animasi ditulis sebagai kode, lalu dirender menjadi video.",
+      "flow": [
+        {
+          "icon": "pen",
+          "title": "Naskah",
+          "text": "Dialog dan materi praktikum."
+        },
+        {
+          "icon": "palette",
+          "title": "Karakter",
+          "text": "Digambar dalam gaya piksel."
+        },
+        {
+          "icon": "code",
+          "title": "Remotion",
+          "text": "Gerak, cahaya, dan teks diatur lewat React."
+        },
+        {
+          "icon": "film",
+          "title": "Render",
+          "text": "Sekitar 21.300 frame digabung dengan rekaman asli."
+        }
+      ]
+    },
+    "role": [
+      "Menulis animasi dan efek cahayanya",
+      "Menyusun adegan, dialog, dan suara",
+      "Menyunting video akhir untuk kelompok"
+    ],
+    "results": [
+      {
+        "value": "21.300",
+        "label": "frame yang dirender"
+      }
+    ],
+    "gallery": [
+      {
+        "image": "lilin-karakter",
+        "alt": "Deretan karakter piksel dalam beberapa pose",
+        "caption": "Setiap tokoh punya beberapa pose dan ekspresi."
+      },
+      {
+        "image": "lilin-adegan",
+        "alt": "Tokoh piksel menyapa penonton di depan cahaya",
+        "caption": "Pembuka cerita."
+      },
+      {
+        "image": "lilin-lab",
+        "alt": "Adegan laboratorium piksel yang menjelaskan bahan lilin",
+        "caption": "Materi kimia disampaikan lewat dialog."
+      }
+    ]
+  },
+  "laksamanago": {
+    "lede": "Tempat remaja Pati bertanya tanpa harus menyebut nama.",
+    "problem": [
+      "Remaja sering punya pertanyaan yang sulit disampaikan langsung. Bersama Forum Duta GenRe Kabupaten Pati, kami membuat ruang konsultasi yang bisa dipakai secara anonim."
+    ],
+    "process": [],
+    "how": {
+      "intro": "Bertanya, dijawab, lalu mendapat alasan untuk kembali.",
+      "flow": [
+        {
+          "icon": "messages-square",
+          "title": "Bertanya",
+          "text": "Remaja menulis tanpa menampilkan identitas."
+        },
+        {
+          "icon": "user",
+          "title": "Konselor GenRe",
+          "text": "Menanggapi lewat platform."
+        },
+        {
+          "icon": "award",
+          "title": "GenCoin",
+          "text": "Poin yang dirancang untuk mendukung UMKM lokal."
+        }
+      ]
+    },
+    "role": [
+      "Memimpin pengembangan aplikasi web"
+    ],
+    "results": []
+  },
+  "film-genre": {
+    "status": "Tayang di YouTube GenRe Jawa Tengah",
+    "lede": "Film pendek yang mewakili Kabupaten Pati di ajang Duta GenRe Jawa Tengah.",
+    "problem": [
+      "Delegasi Kabupaten Pati membutuhkan film untuk tampil di tingkat provinsi. Saya membuat dan menyunting filmnya sampai siap ditayangkan."
+    ],
+    "process": [],
+    "role": [
+      "Membuat film",
+      "Menyunting gambar dan suara"
+    ],
+    "results": [
+      {
+        "value": "3:06",
+        "label": "durasi film"
+      }
+    ]
+  },
+  "living-heritage": {
+    "lede": "Dua website yang menaruh foto lama dan keadaan sekarang dalam satu layar.",
+    "problem": [
+      "Sejarah Makam Tjondronegoro dan bangunan eks Karesidenan Pati lebih sering ditemukan di arsip daripada di ponsel. Website ini dibuat untuk lomba karya tulis bertema cagar budaya."
+    ],
+    "process": [],
+    "how": {
+      "intro": "Pengunjung bisa berpindah antara dua masa.",
+      "flow": [
+        {
+          "icon": "landmark",
+          "title": "Kuno",
+          "text": "Foto dan cerita dari masa lalu."
+        },
+        {
+          "icon": "sun",
+          "title": "Kini",
+          "text": "Keadaan tempat yang sama sekarang."
+        },
+        {
+          "icon": "book-open",
+          "title": "Cerita",
+          "text": "Penjelasan singkat untuk pembaca muda."
+        }
+      ]
+    },
+    "role": [
+      "Merancang dan mengembangkan websitenya"
+    ],
+    "results": [
+      {
+        "value": "2",
+        "label": "website dalam satu rangkaian"
+      }
+    ]
+  },
+  "seleksi-osis": {
+    "lede": "Hasil seleksi OSIS yang bisa dicek sendiri, tanpa berdesakan di papan pengumuman.",
+    "problem": [
+      "Pengumuman di kertas membuat semua nama terlihat dan semua orang berkumpul di satu tempat. Di sini setiap peserta hanya membuka hasilnya sendiri."
+    ],
+    "process": [],
+    "how": {
+      "intro": "Tiga langkah dari ponsel.",
+      "flow": [
+        {
+          "icon": "user",
+          "title": "Nomor peserta",
+          "text": "Dimasukkan bersama tanggal lahir."
+        },
+        {
+          "icon": "search-check",
+          "title": "Dicocokkan",
+          "text": "Hasil muncul bila keduanya sesuai."
+        },
+        {
+          "icon": "doc",
+          "title": "Hasil",
+          "text": "Hanya milik peserta itu yang ditampilkan."
+        }
+      ]
+    },
+    "role": [
+      "Merancang dan mengembangkan aplikasinya"
+    ],
+    "results": []
+  }
+}

@@ -7,6 +7,7 @@ $key = getenv('APINEX_API_KEY');
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') respond(200, ['ready'=>(bool)($key && getenv('SUPABASE_SERVICE_ROLE_KEY') && getenv('RATE_LIMIT_SECRET')), 'provider_verified'=>false]);
 $data = api_body();
 $message = $data['message'] ?? null;
+lang(($data['lang'] ?? '') === 'en' ? 'en' : 'id');
 if (!is_string($message) || trim($message)==='' || mb_strlen($message)>1000) respond(400, ['error'=>'Isi pesan antara 1 dan 1.000 karakter.']);
 if (!$key) { error_log('Portfolio configuration missing: APINEX_API_KEY'); respond(503, ['error'=>'Assistant belum dikonfigurasi. Silakan hubungi Farel melalui kontak di website.', 'code'=>'configuration_missing']); }
 enforce_rate_limit('chat', 10, 60);

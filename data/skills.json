@@ -1,0 +1,6 @@
+[
+  {"icon": "globe", "title": "Aplikasi web & data", "tools": ["JavaScript", "TypeScript", "React", "Next.js", "PHP", "Python", "SQL", "Supabase", "Firebase"]},
+  {"icon": "cpu", "title": "IoT & 3D", "tools": ["C++", "ESP32", "Three.js", "Blender"]},
+  {"icon": "palette", "title": "Desain visual", "tools": ["Figma", "Canva", "Photoshop", "Illustrator", "Ibis Paint X"]},
+  {"icon": "clapperboard", "title": "Video & animasi", "tools": ["CapCut", "After Effects", "DaVinci Resolve", "Remotion"]}
+]

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const source=fs.readFileSync('api/index.php','utf8');
-const loader=source.slice(source.indexOf('    const githubScriptLoads'),source.indexOf('    const githubContainer='));
+const source=fs.readFileSync('assets/js/github-loader.js','utf8');
+const loader=source.slice(source.indexOf('const githubScriptLoads'),source.indexOf('const githubContainer='));
 const scripts=[];
 const context=vm.createContext({Map,Promise,Error,setTimeout,clearTimeout,document:{createElement:()=>({remove(){}}),head:{appendChild:s=>scripts.push(s)}}});
 vm.runInContext(loader,context);

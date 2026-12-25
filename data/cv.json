@@ -1,0 +1,79 @@
+{
+  "headline": "Mahasiswa Sistem Informasi yang mengerjakan ide dari perangkat keras sampai layarnya",
+  "profile": "Saya mahasiswa S1 Sistem Informasi Universitas Airlangga dari Pati, Jawa Tengah. Saya memulai dari masalah di sekitar, lalu membangun alat dan aplikasinya sampai bisa dipakai: pengisi daya surya yang bisa dipantau, sistem informasi asrama, dan cerita 3D untuk panggung.",
+  "facts": [
+    {
+      "icon": "campus",
+      "label": "Studi",
+      "value": "S1 Sistem Informasi, Universitas Airlangga (2026 - sekarang)"
+    },
+    {
+      "icon": "sparkles",
+      "label": "Peran saat ini",
+      "value": "Google Student Ambassador dan Ketua Angkatan SI 2026"
+    },
+    {
+      "icon": "target",
+      "label": "Fokus",
+      "value": "Aplikasi web, IoT energi surya, dan 3D interaktif"
+    },
+    {
+      "icon": "globe",
+      "label": "Domisili",
+      "value": "Surabaya dan Pati, Indonesia"
+    }
+  ],
+  "works": [
+    {
+      "slug": "seps",
+      "why": "Riset yang bertahan paling lama: empat iterasi prototipe dan empat penghargaan.",
+      "point": "Perangkat, firmware, cloud, dan dashboard saling terhubung."
+    },
+    {
+      "slug": "mybtika",
+      "why": "Sistem terbesar yang saya bangun, berangkat dari aturan asrama yang nyata.",
+      "point": "Alur utamanya sudah berjalan dalam versi demo dengan data contoh."
+    },
+    {
+      "slug": "the-road-to-airlangga",
+      "why": "Cerita, desain, dan kode yang tampil langsung di panggung.",
+      "point": "28 adegan 3D dalam satu file yang berjalan tanpa internet."
+    }
+  ],
+  "leadership": [
+    {
+      "title": "Ketua Angkatan S1 Sistem Informasi 2026",
+      "by": "Universitas Airlangga",
+      "year": "2026 - sekarang"
+    },
+    {
+      "title": "Ketua Karya Ilmiah Remaja",
+      "by": "SMA Negeri 3 Pati",
+      "year": "2025/2026"
+    },
+    {
+      "title": "Ketua SMAGA English Association",
+      "by": "SMA Negeri 3 Pati",
+      "year": "2024/2025"
+    },
+    {
+      "title": "Koordinator OSIS bidang teknologi informasi dan publikasi",
+      "by": "SMA Negeri 3 Pati",
+      "year": "2024/2025"
+    }
+  ],
+  "education": [
+    {
+      "title": "S1 Sistem Informasi",
+      "by": "Universitas Airlangga, Surabaya",
+      "year": "2026 - sekarang"
+    },
+    {
+      "title": "SMA Negeri 3 Pati",
+      "by": "Pati, Jawa Tengah",
+      "year": "2023 - 2026"
+    }
+  ],
+  "cv_id": null,
+  "cv_en": null
+}

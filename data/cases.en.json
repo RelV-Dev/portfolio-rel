@@ -1,0 +1,854 @@
+{
+  "seps": {
+    "lede": "A folding solar charger that knows how much energy it harvests, how much is left, and when to stop for safety.",
+    "problem": [
+      "Most portable solar chargers on the market are passive. They don't measure incoming energy, they guess the remaining battery from voltage alone, and they can't be monitored when something goes wrong.",
+      "Yet this kind of device matters most when the power is out or the grid is far away. At that moment, a wrong battery reading is as bad as having no power at all."
+    ],
+    "process": [
+      {
+        "when": "June 2025",
+        "title": "The first energy pouch",
+        "text": "The idea began as a portable energy pouch that we took to UAD Fair. We came home with 3rd place and a long list of things to fix."
+      },
+      {
+        "when": "September 2025",
+        "title": "The device starts talking",
+        "text": "An ESP32 and sensors made temperature, voltage, and current readable. This version won 2nd place in the national IoT competition at IONIC, PENS."
+      },
+      {
+        "when": "2025",
+        "title": "From device to research",
+        "text": "Data went to a web dashboard and became a scientific paper, which won 1st place nationally at the IEEE Competition, Universitas Brawijaya."
+      },
+      {
+        "when": "April 2026",
+        "title": "Fourth prototype",
+        "text": "We took it to Krenova Pati and received the 2nd Honorable Mention. Evaluating this version made its biggest weakness clear: the way it measures."
+      }
+    ],
+    "how": {
+      "intro": "Energy flows from the panel to the battery, and every step is measured before it reaches the dashboard.",
+      "flow": [
+        {
+          "icon": "sun",
+          "title": "Folding panel",
+          "text": "Captures light and hangs anywhere."
+        },
+        {
+          "icon": "activity",
+          "title": "Sensors",
+          "text": "Read current, voltage, and cell temperature."
+        },
+        {
+          "icon": "cpu",
+          "title": "ESP32",
+          "text": "Calculates the remaining battery and runs the display and sound."
+        },
+        {
+          "icon": "database",
+          "title": "Cloud",
+          "text": "Receives and stores data every 10 seconds."
+        },
+        {
+          "icon": "chart",
+          "title": "Dashboard",
+          "text": "Shows the device's condition on phones and laptops."
+        }
+      ]
+    },
+    "role": [
+      "Led the research team from the first idea",
+      "Built the hardware and wrote the ESP32 firmware",
+      "Built the web dashboard and its data storage",
+      "Co-wrote the scientific papers with the team"
+    ],
+    "results": [
+      {
+        "value": "4",
+        "label": "prototype iterations"
+      },
+      {
+        "value": "4",
+        "label": "awards for scientific work and innovation"
+      },
+      {
+        "value": "10 seconds",
+        "label": "between data uploads"
+      }
+    ],
+    "lesson": "Evaluating the fourth prototype showed that our battery estimate can't be trusted yet while a phone is charging. That is why SEPS 2.0, which I'm developing now, starts with instrumentation: measure correctly first, then ask AI for advice.",
+    "gallery": [
+      {
+        "image": "seps-tas",
+        "alt": "The SEPS folding solar panel hanging from a tree branch",
+        "caption": "Its folding shape hangs from a tree, a bag, or a tent."
+      },
+      {
+        "image": "seps-rakit",
+        "alt": "Two hands wiring a SEPS module next to a multimeter",
+        "caption": "Assembling and measuring every connection."
+      },
+      {
+        "image": "seps-firmware",
+        "alt": "A SEPS module running in front of a laptop showing serial data",
+        "caption": "Testing the firmware while reading data from the device."
+      }
+    ]
+  },
+  "the-road-to-airlangga": {
+    "lede": "Seven minutes on stage, 28 3D scenes, and one file that keeps running even when the internet doesn't.",
+    "problem": [
+      "For the Duta FST talent show, I wanted to tell the story of my journey from Pati to Universitas Airlangga. Ordinary slides felt too flat for a story about home, rain, and classrooms.",
+      "A stage has its own rules too: laptops slow down, the internet drops, and all I hold is one clicker."
+    ],
+    "process": [
+      {
+        "when": "December 17, morning",
+        "title": "Story first, code later",
+        "text": "The script was divided into steps. Each step has a place, an object, and one sentence worth remembering."
+      },
+      {
+        "when": "December 17, morning",
+        "title": "Box prototype",
+        "text": "Every scene was built from plain boxes first, so the flow, camera, and clicker could be tried from start to finish."
+      },
+      {
+        "when": "December 17, afternoon",
+        "title": "Bringing it to life",
+        "text": "Boxes became a house, trees, a gallery, and a campus. Music, rain, and room echo followed."
+      },
+      {
+        "when": "December 17, night",
+        "title": "Hunting what was broken",
+        "text": "Floating objects, screen flicker, and stuttering motion were found one by one, then measured again after each fix."
+      },
+      {
+        "when": "December 19, 2026",
+        "title": "Showtime",
+        "text": "Performed live on stage at the Duta FST talent show, Universitas Airlangga."
+      }
+    ],
+    "how": {
+      "intro": "One button moves the audience from a bedroom in Pati to the campus gates.",
+      "flow": [
+        {
+          "icon": "pen",
+          "title": "Script",
+          "text": "28 steps stored as data, separate from the code."
+        },
+        {
+          "icon": "cube",
+          "title": "Blender",
+          "text": "Prepares the models and campus buildings."
+        },
+        {
+          "icon": "layers",
+          "title": "React Three Fiber",
+          "text": "Arranges five places and draws only one at a time."
+        },
+        {
+          "icon": "music",
+          "title": "Sound",
+          "text": "Music and atmosphere change with each chapter."
+        },
+        {
+          "icon": "monitor",
+          "title": "One file",
+          "text": "Opens directly in the browser without internet."
+        }
+      ]
+    },
+    "role": [
+      "Wrote the story and stage script",
+      "Designed the scenes, camera, and lighting",
+      "Developed the 3D app and its sound",
+      "Performed it live in front of an audience"
+    ],
+    "results": [
+      {
+        "value": "28",
+        "label": "scenes in one story"
+      },
+      {
+        "value": "8 seconds",
+        "label": "to be ready, down from about 40 seconds"
+      },
+      {
+        "value": "0.3 seconds",
+        "label": "worst pause once every scene is ready, down from 1.4 to 4.7 seconds"
+      }
+    ],
+    "lesson": "A good story loses to a stuttering screen. Drawing one place at a time taught me that smoothness is part of the design.",
+    "gallery": [
+      {
+        "image": "road-rumah",
+        "alt": "A red-roofed house by the road in the morning",
+        "caption": "Chapter one: a simple house in Pati."
+      },
+      {
+        "image": "road-hologram",
+        "alt": "A phone on a table projecting a hologram of SEPS data",
+        "caption": "The phone is the thread that runs from beginning to end."
+      },
+      {
+        "image": "road-kampus",
+        "alt": "The plaza and rectorate building of Universitas Airlangga beside the lake",
+        "caption": "Campus C, rebuilt from reference photos."
+      },
+      {
+        "image": "road-sakura",
+        "alt": "A campus road lined with trees in pink bloom",
+        "caption": "First semester at Universitas Airlangga."
+      }
+    ],
+    "credit": "Models and textures from Poly Haven (CC0). Music by Kevin MacLeod (CC BY 4.0)."
+  },
+  "mybtika": {
+    "lede": "One place to run a dormitory: who is applying, who is on duty, and where the money goes.",
+    "problem": [
+      "Running Asrama BTIKA is spread across forms, spreadsheets, and sheets of paper. Managers copy the same data again and again, while residents struggle to know what they need to do today.",
+      "Most residents open it on their phones, so the solution has to feel light on a small screen."
+    ],
+    "process": [
+      {
+        "when": "Start",
+        "title": "Listening to real work",
+        "text": "Every feature starts from rules the dormitory already follows, from chore schedules to monthly dues."
+      },
+      {
+        "when": "Then",
+        "title": "Drawing the gate",
+        "text": "The shape of the dormitory gate became the visual language: the yellow, blue, and red that residents recognize."
+      },
+      {
+        "when": "Next",
+        "title": "Building piece by piece",
+        "text": "Admissions, residents, chores, rooms, finances, letters, and events were built and tested one at a time."
+      },
+      {
+        "when": "Now",
+        "title": "Complete as a demo",
+        "text": "The main flows already work with sample data. Next come deployment and trials with the managers."
+      }
+    ],
+    "how": {
+      "intro": "Everyone sees the page that fits their role.",
+      "flow": [
+        {
+          "icon": "user",
+          "title": "Applicants",
+          "text": "Fill in their details, upload files, and follow the result."
+        },
+        {
+          "icon": "search-check",
+          "title": "Committee",
+          "text": "Review files and schedule interviews."
+        },
+        {
+          "icon": "campus",
+          "title": "Residents",
+          "text": "See their chores, bills, and events."
+        },
+        {
+          "icon": "chart",
+          "title": "Managers",
+          "text": "Manage rooms, cash, and reports."
+        }
+      ]
+    },
+    "role": [
+      "Gathered the requirements together with the dormitory rules",
+      "Designed the interface for phones and laptops",
+      "Built the app, database, and access rights for each role",
+      "Tested the flows with sample data"
+    ],
+    "results": [
+      {
+        "value": "6",
+        "label": "role levels, from applicant to admin"
+      },
+      {
+        "value": "1 photo",
+        "label": "is enough to read a paper chore sheet, which a manager then checks"
+      },
+      {
+        "value": "2 steps",
+        "label": "to sign in for core managers, to keep resident data safe"
+      }
+    ],
+    "lesson": "This system helps managers decide, it doesn't replace them. That is why every automatic reading waits for human approval.",
+    "galleryNote": "All names and numbers in these screenshots are sample data.",
+    "gallery": [
+      {
+        "image": "mybtika-piket",
+        "alt": "Monthly chore calendar with bathroom assignments",
+        "caption": "A month of chores, assigned automatically and easy to rearrange."
+      },
+      {
+        "image": "mybtika-kas",
+        "alt": "Dormitory cash page with balances and monthly records",
+        "caption": "The dormitory's cash book is open to every resident."
+      },
+      {
+        "image": "mybtika-rekap",
+        "alt": "Table summarizing each resident's chore scores",
+        "caption": "A monthly chore summary with no manual counting."
+      }
+    ]
+  },
+  "resnaps": {
+    "lede": "Event attendance with an ever-changing QR code, so whoever is marked present really is present.",
+    "problem": [
+      "A QR code taped to the door is easy to photograph and send to a friend who hasn't arrived. The RE:SNAPS committee needed attendance that stays fast but can't be faked with a photo.",
+      "Participants also take something home: a meal and a photo booth session. Each voucher may only be used once."
+    ],
+    "process": [
+      {
+        "when": "Version 1",
+        "title": "One fixed QR code",
+        "text": "Easy to make and easy to scan, but also easy to share."
+      },
+      {
+        "when": "Version 2",
+        "title": "A changing QR code",
+        "text": "The code refreshes about every 30 seconds. One scan opens one session that can only be used once."
+      },
+      {
+        "when": "Load test",
+        "title": "Twenty at once",
+        "text": "Twenty submissions for a single name were sent at the same time. Only one was recorded, as intended."
+      },
+      {
+        "when": "October 2026",
+        "title": "Event day",
+        "text": "Adjusted during rehearsals, then used throughout the event."
+      }
+    ],
+    "how": {
+      "intro": "From the committee's screen to a voucher on the participant's phone.",
+      "flow": [
+        {
+          "icon": "monitor",
+          "title": "QR screen",
+          "text": "Shows a new code about every 30 seconds."
+        },
+        {
+          "icon": "search-check",
+          "title": "Pick a name",
+          "text": "Participants find their name in a list instead of typing freely."
+        },
+        {
+          "icon": "award",
+          "title": "Voucher",
+          "text": "Meals and photo booth in one single-use card."
+        },
+        {
+          "icon": "activity",
+          "title": "Dashboard",
+          "text": "The committee watches attendance as it happens."
+        }
+      ]
+    },
+    "role": [
+      "Designed the attendance and voucher flow",
+      "Developed the participant app, QR screen, and dashboard",
+      "Wrote tests for simultaneous requests",
+      "Adjusted the system together with the committee"
+    ],
+    "results": [
+      {
+        "value": "30 seconds",
+        "label": "the lifetime of one QR code"
+      },
+      {
+        "value": "1 of 20",
+        "label": "simultaneous submissions recorded, as designed"
+      },
+      {
+        "value": "30",
+        "label": "automated tests for the core rules"
+      }
+    ],
+    "lesson": "At the entrance, nobody wants to wait. If the live connection drops, the dashboard still refreshes its own data and the committee can correct records by hand.",
+    "gallery": []
+  },
+  "ujiinaja": {
+    "lede": "Upload data, find the right test, then understand the result in language people can read.",
+    "problem": [
+      "Many final-year students have data but don't know which statistical test to use. Once the results are out, the tables still have to be turned into a discussion.",
+      "UjiinAja brings those steps together in the browser, with no statistics software to install."
+    ],
+    "process": [],
+    "how": {
+      "intro": "One flow from raw file to discussion.",
+      "flow": [
+        {
+          "icon": "doc",
+          "title": "Upload",
+          "text": "Reads an Excel or CSV file and its data types."
+        },
+        {
+          "icon": "health",
+          "title": "Check",
+          "text": "Flags missing values, outliers, and non-normal distributions."
+        },
+        {
+          "icon": "search-check",
+          "title": "Choose a test",
+          "text": "Suggests a test that suits the variable types."
+        },
+        {
+          "icon": "chart",
+          "title": "Read the result",
+          "text": "Explains the result in Indonesian."
+        },
+        {
+          "icon": "download",
+          "title": "Save",
+          "text": "Exports tables and charts to DOCX or PDF."
+        }
+      ]
+    },
+    "role": [
+      "Founded the product and set its direction",
+      "Designed the analysis flow for beginners",
+      "Developed and released the platform"
+    ],
+    "results": [
+      {
+        "value": "38+",
+        "label": "statistical tests available"
+      },
+      {
+        "value": "6",
+        "label": "fields of study supported"
+      }
+    ],
+    "lesson": "The most important feature isn't the number of tests but a first question that is easy to answer: is your data groups or numbers?",
+    "gallery": []
+  },
+  "monitor-wifi-btika": {
+    "status": "Used to monitor the network",
+    "lede": "A dashboard that shows which floor has network trouble before residents start complaining.",
+    "problem": [
+      "The dormitory WiFi sometimes works, sometimes vanishes, and nobody knew exactly why. As the person in charge of the WiFi, I needed evidence, not guesses."
+    ],
+    "process": [
+      {
+        "when": "December 2026",
+        "title": "Network audit",
+        "text": "Router logs showed that a personal signal repeater was sending data back into the network, so other devices were rejected."
+      },
+      {
+        "when": "Afterwards",
+        "title": "Continuous monitoring",
+        "text": "The dashboard reads the state of the router and access points, then stores it so the next outage leaves a trail."
+      }
+    ],
+    "how": {
+      "intro": "Data travels from the building to the screen without showing who the residents are.",
+      "flow": [
+        {
+          "icon": "wifi",
+          "title": "Access points",
+          "text": "16 points across five floors."
+        },
+        {
+          "icon": "cpu",
+          "title": "Router",
+          "text": "Records connections and disruptions."
+        },
+        {
+          "icon": "activity",
+          "title": "Sender",
+          "text": "Reports the current state every 30 seconds."
+        },
+        {
+          "icon": "chart",
+          "title": "Dashboard",
+          "text": "Marks the floors that need checking."
+        }
+      ]
+    },
+    "role": [
+      "Traced the cause of the disruptions",
+      "Developed the data sender and dashboard",
+      "Wrote the report for the managers"
+    ],
+    "results": [
+      {
+        "value": "16",
+        "label": "access points monitored"
+      },
+      {
+        "value": "30 seconds",
+        "label": "between updates"
+      },
+      {
+        "value": "30 days",
+        "label": "of stored history"
+      }
+    ],
+    "lesson": "That history revealed one floor's line running slower because of a physical fault. Changing WiFi settings would never have fixed it."
+  },
+  "rujukcepat": {
+    "status": "Prototype with dummy data",
+    "lede": "A prototype that orders a community clinic's queue by urgency, not by who arrived first.",
+    "problem": [
+      "A critical patient may wait behind someone on a routine visit. When a referral is needed, staff still contact hospitals one by one."
+    ],
+    "process": [],
+    "how": {
+      "intro": "The computer suggests, the nurse decides.",
+      "flow": [
+        {
+          "icon": "user",
+          "title": "Symptoms",
+          "text": "Filled in by the patient or with help from the counter."
+        },
+        {
+          "icon": "chart",
+          "title": "Score",
+          "text": "Every symptom has a visible weight."
+        },
+        {
+          "icon": "health",
+          "title": "Validation",
+          "text": "A nurse checks vital signs and approves the category."
+        },
+        {
+          "icon": "campus",
+          "title": "Referral",
+          "text": "Requests go to several hospitals at once."
+        }
+      ]
+    },
+    "role": [
+      "Made by two people for the Introduction to Information Systems final project",
+      "Worked out the service flow and a prototype people can try"
+    ],
+    "results": [
+      {
+        "value": "0-100",
+        "label": "urgency score with three color categories"
+      },
+      {
+        "value": "3",
+        "label": "viewpoints: patient, staff, and hospital"
+      }
+    ],
+    "lesson": "Automated advice in healthcare has to be explainable. That is why every score shows where its numbers come from, and every action is logged.",
+    "galleryNote": "All patient names and data are fictional.",
+    "gallery": [
+      {
+        "image": "rujukcepat-dasbor",
+        "alt": "Nurse dashboard with the patient queue and score details",
+        "caption": "Nurses see the reasons behind every score."
+      },
+      {
+        "image": "rujukcepat-loket",
+        "alt": "Symptom form for counter staff",
+        "caption": "The counter helps patients who don't carry a phone."
+      },
+      {
+        "image": "rujukcepat-tiket",
+        "alt": "A patient's queue ticket on a phone",
+        "caption": "The ticket on the patient's phone, with an estimated waiting time."
+      }
+    ]
+  },
+  "blockchain-anggaran": {
+    "status": "Prototype",
+    "lede": "A prototype in which every budget disbursement leaves a trail that can't be quietly erased.",
+    "problem": [
+      "Ordinary budget records can be changed by anyone with access. This project asks: what if every change needed approval from several parties and always stayed visible?"
+    ],
+    "process": [],
+    "how": {
+      "intro": "No single party can write alone.",
+      "flow": [
+        {
+          "icon": "doc",
+          "title": "Request",
+          "text": "A disbursement is recorded as a transaction."
+        },
+        {
+          "icon": "search-check",
+          "title": "Rules",
+          "text": "Checked against 14 budget rules."
+        },
+        {
+          "icon": "blocks",
+          "title": "Three validators",
+          "text": "A block is valid once the majority approves it."
+        },
+        {
+          "icon": "database",
+          "title": "Ledger",
+          "text": "Data can only be added, never overwritten."
+        }
+      ]
+    },
+    "role": [
+      "Team project"
+    ],
+    "results": [
+      {
+        "value": "3",
+        "label": "validators in the initial network"
+      },
+      {
+        "value": "14",
+        "label": "validation rules"
+      },
+      {
+        "value": "17",
+        "label": "end-to-end test scenarios"
+      }
+    ]
+  },
+  "design-system-btika": {
+    "status": "Used for dormitory content",
+    "lede": "122 references studied to find the rules, not to copy them.",
+    "problem": [
+      "The dormitory's media content is made by many people, so colors, type, and layout easily drift from one post to the next."
+    ],
+    "process": [
+      {
+        "when": "Step 1",
+        "title": "Sorting",
+        "text": "Layout references gave their structure. Design references gave their style."
+      },
+      {
+        "when": "Step 2",
+        "title": "Measuring",
+        "text": "Colors, spacing, and type sizes were recorded as proportions so they work on any canvas."
+      },
+      {
+        "when": "Step 3",
+        "title": "Trying",
+        "text": "The rules were tested on a real carousel. Two early versions were rejected for looking generic, then improved until approved."
+      }
+    ],
+    "swatches": [
+      {
+        "hex": "#102F76",
+        "name": "Navy"
+      },
+      {
+        "hex": "#050403",
+        "name": "Black"
+      },
+      {
+        "hex": "#EBDEC2",
+        "name": "Cream"
+      },
+      {
+        "hex": "#FFDE59",
+        "name": "Yellow"
+      },
+      {
+        "hex": "#FFBAB2",
+        "name": "Peach"
+      },
+      {
+        "hex": "#F1F26A",
+        "name": "Lime"
+      }
+    ],
+    "role": [
+      "Analyzed the references and wrote the rules",
+      "Built the color, typography, and layout tokens",
+      "Applied them to a carousel in Figma"
+    ],
+    "results": [
+      {
+        "value": "122",
+        "label": "references studied"
+      },
+      {
+        "value": "13",
+        "label": "layout families"
+      }
+    ],
+    "lesson": "Good rules separate what must stay consistent from what is free to change."
+  },
+  "lilin-jelantah": {
+    "status": "Available on YouTube",
+    "lede": "A chemistry lesson about used oil, told like a pixel game.",
+    "problem": [
+      "Lab reports are rarely watched twice. For the Basic Chemistry mini project, our group wanted making candles from used cooking oil to feel like an adventure."
+    ],
+    "process": [],
+    "how": {
+      "intro": "The whole animation is written as code, then rendered into video.",
+      "flow": [
+        {
+          "icon": "pen",
+          "title": "Script",
+          "text": "Dialogue and lab material."
+        },
+        {
+          "icon": "palette",
+          "title": "Characters",
+          "text": "Drawn in pixel style."
+        },
+        {
+          "icon": "code",
+          "title": "Remotion",
+          "text": "Motion, light, and text are controlled with React."
+        },
+        {
+          "icon": "film",
+          "title": "Render",
+          "text": "About 21,300 frames combined with real footage."
+        }
+      ]
+    },
+    "role": [
+      "Wrote the animation and lighting effects",
+      "Arranged the scenes, dialogue, and sound",
+      "Edited the final video for the group"
+    ],
+    "results": [
+      {
+        "value": "21,300",
+        "label": "frames rendered"
+      }
+    ],
+    "gallery": [
+      {
+        "image": "lilin-karakter",
+        "alt": "A row of pixel characters in several poses",
+        "caption": "Each character has several poses and expressions."
+      },
+      {
+        "image": "lilin-adegan",
+        "alt": "A pixel character greeting the audience in front of a light",
+        "caption": "The opening of the story."
+      },
+      {
+        "image": "lilin-lab",
+        "alt": "A pixel laboratory scene explaining the candle ingredients",
+        "caption": "The chemistry is explained through dialogue."
+      }
+    ]
+  },
+  "laksamanago": {
+    "lede": "A place where teenagers in Pati can ask without giving their name.",
+    "problem": [
+      "Teenagers often have questions that are hard to ask in person. With Forum Duta GenRe of Pati Regency, we made a counseling space that can be used anonymously."
+    ],
+    "process": [],
+    "how": {
+      "intro": "Ask, get an answer, then have a reason to come back.",
+      "flow": [
+        {
+          "icon": "messages-square",
+          "title": "Ask",
+          "text": "Teenagers write without showing their identity."
+        },
+        {
+          "icon": "user",
+          "title": "GenRe counselors",
+          "text": "Respond through the platform."
+        },
+        {
+          "icon": "award",
+          "title": "GenCoin",
+          "text": "Points designed to support local small businesses."
+        }
+      ]
+    },
+    "role": [
+      "Led the development of the web app"
+    ],
+    "results": []
+  },
+  "film-genre": {
+    "status": "Available on the GenRe Central Java YouTube channel",
+    "lede": "A short film representing Pati Regency at Duta GenRe Central Java.",
+    "problem": [
+      "The Pati Regency delegation needed a film for the provincial stage. I made and edited it until it was ready to screen."
+    ],
+    "process": [],
+    "role": [
+      "Made the film",
+      "Edited picture and sound"
+    ],
+    "results": [
+      {
+        "value": "3:06",
+        "label": "film length"
+      }
+    ]
+  },
+  "living-heritage": {
+    "lede": "Two websites that put old photographs and the present day on one screen.",
+    "problem": [
+      "The history of the Tjondronegoro Tomb and the former Pati Residency buildings is easier to find in archives than on a phone. These websites were made for a writing competition on cultural heritage."
+    ],
+    "process": [],
+    "how": {
+      "intro": "Visitors can move between two eras.",
+      "flow": [
+        {
+          "icon": "landmark",
+          "title": "Then",
+          "text": "Photos and stories from the past."
+        },
+        {
+          "icon": "sun",
+          "title": "Now",
+          "text": "The same place today."
+        },
+        {
+          "icon": "book-open",
+          "title": "Story",
+          "text": "Short explanations for young readers."
+        }
+      ]
+    },
+    "role": [
+      "Designed and developed the websites"
+    ],
+    "results": [
+      {
+        "value": "2",
+        "label": "websites in one series"
+      }
+    ]
+  },
+  "seleksi-osis": {
+    "lede": "Student council results that everyone can check themselves, without crowding around a notice board.",
+    "problem": [
+      "A paper announcement shows everyone's names and gathers everyone in one spot. Here, each participant opens only their own result."
+    ],
+    "process": [],
+    "how": {
+      "intro": "Three steps from a phone.",
+      "flow": [
+        {
+          "icon": "user",
+          "title": "Participant number",
+          "text": "Entered together with a date of birth."
+        },
+        {
+          "icon": "search-check",
+          "title": "Matching",
+          "text": "The result appears when both are correct."
+        },
+        {
+          "icon": "doc",
+          "title": "Result",
+          "text": "Only that participant's own result is shown."
+        }
+      ]
+    },
+    "role": [
+      "Designed and developed the app"
+    ],
+    "results": []
+  }
+}

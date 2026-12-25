@@ -6,13 +6,19 @@
     "api/clear_cache.php": {
       "runtime": "vercel-php@0.9.0"
     },
-    "api/info.php": {
-      "runtime": "vercel-php@0.9.0"
-    },
     "api/chat.php": {
       "runtime": "vercel-php@0.9.0"
     },
     "api/guestbook.php": {
+      "runtime": "vercel-php@0.9.0"
+    },
+    "api/seps.php": {
+      "runtime": "vercel-php@0.9.0"
+    },
+    "api/weather.php": {
+      "runtime": "vercel-php@0.9.0"
+    },
+    "api/preview.php": {
       "runtime": "vercel-php@0.9.0"
     }
   },
@@ -25,12 +31,15 @@
       }
     },
     {
-      "src": "/github-scene.js",
-      "dest": "/github-scene.js"
+      "src": "/assets/(css|js|fonts|img|files)/([A-Za-z0-9._-]+)",
+      "dest": "/assets/$1/$2",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
     },
     {
-      "src": "/assets/icons/(icons.css|LICENSE.txt)",
-      "dest": "/assets/icons/$1"
+      "src": "/github-scene.js",
+      "dest": "/github-scene.js"
     },
     {
       "src": "/portfolio-ui.js",
@@ -41,44 +50,28 @@
       "dest": "/api/guestbook.php"
     },
     {
-      "src": "/api/chat.php",
-      "dest": "/api/chat.php"
+      "src": "/api/seps.php",
+      "dest": "/api/seps.php"
     },
     {
-      "src": "/portfolio.css",
-      "dest": "/portfolio.css"
+      "src": "/api/weather.php",
+      "dest": "/api/weather.php"
+    },
+    {
+      "src": "/api/preview.php",
+      "dest": "/api/preview.php"
+    },
+    {
+      "src": "/api/chat.php",
+      "dest": "/api/chat.php"
     },
     {
       "src": "/clear_cache.php",
       "dest": "/api/clear_cache.php"
     },
     {
-      "src": "/info.php",
-      "dest": "/api/info.php"
-    },
-    {
-      "src": "/dashboard",
-      "dest": "/dashboard.html"
-    },
-    {
-      "src": "/dashboard.html",
-      "dest": "/dashboard.html"
-    },
-    {
-      "src": "/dashboard.css",
-      "dest": "/dashboard.css"
-    },
-    {
-      "src": "/dashboard.js",
-      "dest": "/dashboard.js"
-    },
-    {
       "src": "/robots.txt",
       "dest": "/robots.txt"
-    },
-    {
-      "src": "/sitemap.xml",
-      "dest": "/sitemap.xml"
     },
     {
       "src": "/(.*)",
